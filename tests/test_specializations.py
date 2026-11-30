@@ -174,3 +174,86 @@ def test_study_plan_refresh_preserves_imported_specializations(db_session):
     specialization = db_session.scalar(select(StudySpecialization))
     assert specialization is not None
     assert specialization.program_id == original_program_id
+
+
+
+def _imported_cse_specialization(db_session):
+    db_session.add(_program("computer-science-and-engineering", "Computer Science and Engineering"))
+    db_session.commit()
+    upsert_specialization(
+        db_session,
+        parse_specialization_page(_fixture("specialization_ai_algorithms.html"), CSE_URL)[0],
+    )
+    db_session.commit()
+    return sessionmaker(bind=db_session.get_bind(), expire_on_commit=False)
+
+
+def test_mcp_specialization_include_returns_course_details(db_session):
+    from datetime import UTC, datetime
+
+    from app.mcp_server.server import _handle_get_specializations
+    from app.models.course import Course, CourseTranslation
+
+    factory = _imported_cse_specialization(db_session)
+    now = datetime.now(UTC)
+    db_session.add(
+        Course(
+            course_number="02249",
+            academic_year="2026-2027",
+            exam="Oral exam",
+            source_url="https://kurser.dtu.dk/course/2026-2027/02249",
+            content_hash="b" * 64,
+            imported_at=now,
+            updated_at=now,
+            translations=[
+                CourseTranslation(language_code="en-GB", title="Computationally Hard Problems", prerequisites="Algorithms"),
+                CourseTranslation(language_code="da-DK", title="Beregningsmæssigt svære problemer", prerequisites="Algoritmer"),
+            ],
+        )
+    )
+    db_session.commit()
+
+    with patch("app.database.SessionLocal", factory):
+        result = _handle_get_specializations(
+            {
+                "program_name": "Computer Science and Engineering",
+                "specialization_name": "Artificial Intelligence and Algorithms",
+                "academic_year": "2026-2027",
+                "include": ["prerequisites", "exam"],
+                "response_language": "da",
+            }
+        )
+
+    assert result["course_details"] == {"02249": {"prerequisites": "Algoritmer", "exam": "Oral exam"}}
+
+
+def test_mcp_unknown_specialization_lists_available_specializations(db_session):
+    from app.mcp_server.server import _handle_get_specializations
+
+    factory = _imported_cse_specialization(db_session)
+
+    with patch("app.database.SessionLocal", factory):
+        result = _handle_get_specializations(
+            {
+                "program_name": "Computer Science and Engineering",
+                "specialization_name": "Quantum Basket Weaving",
+                "academic_year": "2026-2027",
+            }
+        )
+
+    assert result["error"] == "Specialization not found"
+    assert result["available_specializations"] == ["Artificial Intelligence and Algorithms"]
+
+
+def test_mcp_unknown_program_suggests_close_master_programs(db_session):
+    from app.mcp_server.server import _handle_get_specializations
+
+    factory = _imported_cse_specialization(db_session)
+
+    with patch("app.database.SessionLocal", factory):
+        result = _handle_get_specializations(
+            {"program_name": "Computer Sciense and Engineerin", "academic_year": "2026-2027"}
+        )
+
+    assert result["error"] == "Study program not found"
+    assert result["suggestions"] == ["Computer Science and Engineering"]

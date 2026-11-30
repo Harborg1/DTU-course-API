@@ -14,10 +14,16 @@ DTU-kilder → importere → PostgreSQL/Supabase → FastAPI /mcp → Copilot St
 |---|---|
 | `search_courses` | Søg efter kurser med emne og strukturerede filtre |
 | `get_course` | Hent alle relevante oplysninger om ét kursus |
-| `get_courses` | Hent op til 20 kendte kursusnumre samlet |
+| `get_courses` | Hent op til 50 kendte kursusnumre samlet |
 | `get_new_courses` | Sammenlign to katalogårgange |
 | `get_study_plan` | Hent en uddannelses studieplan og krav |
 | `get_specializations` | Hent specialiseringer og deres kursuskrav |
+
+`search_courses`, `get_new_courses`, `get_study_plan` og `get_specializations`
+tager et valgfrit `include`-argument (fx `["prerequisites", "exam"]`), så
+modellen kan få kursusdetaljer i samme kald i stedet for at kalde `get_courses`
+bagefter. Copilot Studio afregner pr. tool-kald, så færre kald giver lavere
+credit-forbrug. Se `app/mcp_server/mcp_tools_overview.txt` for detaljer.
 
 MCP-serveren bruger stateless Streamable HTTP på `/mcp` og kræver:
 

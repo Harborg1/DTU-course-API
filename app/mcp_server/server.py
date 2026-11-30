@@ -13,10 +13,12 @@ Stateless — suitable for serverless deployments.
 from __future__ import annotations
 
 import asyncio
+import difflib
 import hmac
 import json
 import logging
 import re
+import time
 from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -38,7 +40,58 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 logger = logging.getLogger(__name__)
 
-_ACADEMIC_YEAR_PATTERN = re.compile(r"^(\d{4})-(\d{4})$")
+_YEAR_INPUT_PATTERN = re.compile(r"^(\d{2}|\d{4})\s*[-/\u2013\u2014]\s*(\d{2}|\d{4})$")
+
+# Common spellings that models send instead of the canonical values. Anything
+# not listed here is passed through unchanged and rejected by normal validation.
+_LANGUAGE_ALIASES = {
+    "da": "da", "da-dk": "da", "dansk": "da", "danish": "da",
+    "en": "en", "en-gb": "en", "en-us": "en", "engelsk": "en", "english": "en",
+}
+_TEACHING_LANGUAGE_ALIASES = {
+    "english": "English", "engelsk": "English", "en": "English",
+    "danish": "Danish", "dansk": "Danish", "da": "Danish",
+}
+_LEVEL_ALIASES = {
+    "bsc": "BSc", "bachelor": "BSc",
+    "msc": "MSc", "master": "MSc", "kandidat": "MSc",
+    "phd": "PhD", "ph.d.": "PhD", "ph.d": "PhD",
+}
+_DEGREE_TYPE_ALIASES = {
+    "bachelor": "Bachelor", "bsc": "Bachelor",
+    "master": "Master", "msc": "Master", "kandidat": "Master",
+}
+
+# Optional course fields that list-returning tools can add on request, so the
+# client does not need a follow-up get_courses call (each call costs credits).
+_INCLUDE_FIELDS: tuple[str, ...] = (
+    "prerequisites",
+    "mandatory_prerequisites",
+    "exam",
+    "evaluation",
+    "learning_objectives",
+    "content",
+)
+_LOCALIZED_INCLUDE_FIELDS = frozenset(
+    {"prerequisites", "mandatory_prerequisites", "learning_objectives", "content"}
+)
+
+_INCLUDE_SCHEMA: dict[str, Any] = {
+    "type": "array",
+    "description": (
+        "Extra course fields to return in this same call. Use it when the question concerns "
+        "prerequisites, exam, evaluation, learning objectives or content, instead of calling "
+        "get_courses afterwards."
+    ),
+    "items": {"type": "string", "enum": list(_INCLUDE_FIELDS)},
+    "uniqueItems": True,
+}
+
+_INCLUDE_LANGUAGE_SCHEMA: dict[str, Any] = {
+    "type": "string",
+    "description": "Language for include fields; use 'da' for Danish and 'en' for English",
+    "enum": ["da", "en"],
+}
 
 # ---------------------------------------------------------------------------
 # Tool schemas (MCP inputSchema)
@@ -72,12 +125,12 @@ _GET_COURSES_SCHEMA: dict[str, Any] = {
         "course_numbers": {
             "type": "array",
             "description": (
-                "Known 5-digit course numbers to retrieve together. Use this when several "
-                "specific courses need to be compared or classified."
+                "Known 5-digit course numbers (up to 50) to retrieve together. Use this when "
+                "several specific courses need to be compared or classified."
             ),
             "items": {"type": "string", "pattern": "^[0-9]{5}$"},
             "minItems": 1,
-            "maxItems": 20,
+            "maxItems": 50,
         },
         "academic_year": {
             "type": "string",
@@ -123,11 +176,11 @@ _SEARCH_COURSES_SCHEMA: dict[str, Any] = {
         "limit": {
             "type": "integer",
             "description": (
-                "Maximum number of results to return (max 20). Defaults to 10 "
-                "for summary mode and 20 for all mode."
+                "Maximum number of results to return: up to 20 in summary mode (default 10) "
+                "and up to 100 per page in all mode (default 100)."
             ),
             "minimum": 1,
-            "maximum": 20,
+            "maximum": 100,
         },
         "offset": {
             "type": "integer",
@@ -162,6 +215,7 @@ _SEARCH_COURSES_SCHEMA: dict[str, Any] = {
             "description": "Teaching language filter, distinct from search_language",
             "enum": ["English", "Danish"],
         },
+        "include": _INCLUDE_SCHEMA,
     },
     "required": ["q", "academic_year", "search_language"],
 }
@@ -205,6 +259,7 @@ _GET_NEW_COURSES_SCHEMA: dict[str, Any] = {
             "minimum": 1,
             "maximum": 200,
         },
+        "include": _INCLUDE_SCHEMA,
     },
     "required": ["academic_year", "response_language"],
 }
@@ -226,6 +281,8 @@ _GET_STUDY_PLAN_SCHEMA: dict[str, Any] = {
             "description": "Optional degree type, normally Bachelor or Master",
             "enum": ["Bachelor", "Master"],
         },
+        "include": _INCLUDE_SCHEMA,
+        "response_language": _INCLUDE_LANGUAGE_SCHEMA,
     },
     "required": ["program_name", "academic_year"],
 }
@@ -246,6 +303,8 @@ _GET_SPECIALIZATIONS_SCHEMA: dict[str, Any] = {
             "description": "Academic year used to select the imported study program (e.g. '2026-2027')",
             "pattern": "^[0-9]{4}-[0-9]{4}$",
         },
+        "include": _INCLUDE_SCHEMA,
+        "response_language": _INCLUDE_LANGUAGE_SCHEMA,
     },
     "required": ["program_name", "academic_year"],
 }
@@ -267,9 +326,10 @@ _COURSE_TOOL = Tool(
 _COURSES_TOOL = Tool(
     name="get_courses",
     description=(
-        "Get full official details for up to 20 known DTU course numbers in one request. "
+        "Get full official details for up to 50 known DTU course numbers in one request. "
         "Useful when comparing or classifying a previously identified set of courses. "
-        "Returns localized course details and reports numbers not found in the selected year."
+        "Returns localized course details and reports numbers not found in the selected year. "
+        "Do not call it for details that another tool already returned in this conversation."
     ),
     inputSchema=_GET_COURSES_SCHEMA,
 )
@@ -282,8 +342,10 @@ _SEARCH_COURSES_TOOL = Tool(
         "search_language only to select the language of returned titles and descriptions. "
         "Use department when the user restricts the search to a named DTU department. "
         "Use result_mode=summary for an ordinary bounded recommendation and result_mode=all "
-        "only for an explicitly complete, paginated result. Returns the selected matching "
-        "courses in ascending course-number order, with localized titles and descriptions."
+        "only for an explicitly complete, paginated result (up to 100 courses per page). "
+        "Returns the selected matching courses in ascending course-number order, with "
+        "localized titles and descriptions. Use include to add prerequisites, exam, evaluation, "
+        "learning objectives or content for every returned course in the same call."
     ),
     inputSchema=_SEARCH_COURSES_SCHEMA,
 )
@@ -294,7 +356,8 @@ _GET_NEW_COURSES_TOOL = Tool(
         "Compare two imported DTU course catalogues and list courses whose number is absent "
         "from the previous year. Uses DTU PreviousCourse metadata to distinguish courses that "
         "received a new number from courses that were newly created. Can filter the result by "
-        "subject keyword, exact ECTS credits, and course level."
+        "subject keyword, exact ECTS credits, and course level. Use include to add details such "
+        "as exam or prerequisites for each listed course in the same call."
     ),
     inputSchema=_GET_NEW_COURSES_SCHEMA,
 )
@@ -303,7 +366,9 @@ _GET_STUDY_PLAN_TOOL = Tool(
     name="get_study_plan",
     description=(
         "Get the full study plan for a DTU study program. "
-        "Returns sections, requirements, courses, and ECTS breakdown."
+        "Returns sections, requirements, courses, and ECTS breakdown. Use include to add "
+        "details such as prerequisites or exam for the plan's courses in the same call; they "
+        "are returned once per course number in course_details."
     ),
     inputSchema=_GET_STUDY_PLAN_SCHEMA,
 )
@@ -314,7 +379,8 @@ _GET_SPECIALIZATIONS_TOOL = Tool(
         "List optional official DTU specialization paths for an MSc program, or get the structured course "
         "requirements for one named specialization. A specialization's requirements are not automatically "
         "mandatory for every student in the programme. Distinguishes mandatory, choice, recommended, and "
-        "historical courses."
+        "historical courses. Use include to add details such as prerequisites or exam for the listed "
+        "courses in the same call; they are returned once per course number in course_details."
     ),
     inputSchema=_GET_SPECIALIZATIONS_SCHEMA,
 )
@@ -333,40 +399,142 @@ ALL_TOOLS: list[Tool] = [
 # ---------------------------------------------------------------------------
 
 
-def _academic_year(arguments: dict[str, Any]) -> str | None:
-    value = str(arguments.get("academic_year", "")).strip()
-    match = _ACADEMIC_YEAR_PATTERN.fullmatch(value)
-    if not match or int(match.group(2)) != int(match.group(1)) + 1:
+def _normalize_academic_year(value: Any) -> str | None:
+    """Return YYYY-YYYY for spellings such as 2026-2027, 2026/2027, 2026-27 or 26/27."""
+    if not isinstance(value, str):
         return None
+    match = _YEAR_INPUT_PATTERN.fullmatch(value.strip())
+    if not match:
+        return None
+    first, second = match.groups()
+    start = int(first) if len(first) == 4 else 2000 + int(first)
+    if len(second) == 4:
+        end = int(second)
+    else:
+        end = start - start % 100 + int(second)
+        if end < start:
+            end += 100
+    if end != start + 1:
+        return None
+    return f"{start}-{end}"
+
+
+def _academic_year(arguments: dict[str, Any]) -> str | None:
+    return _normalize_academic_year(arguments.get("academic_year"))
+
+
+def _normalize_choice(value: Any, aliases: dict[str, str]) -> Any:
+    """Map known spellings to the canonical value; leave anything else for validation."""
+    if isinstance(value, str):
+        return aliases.get(value.strip().casefold(), value)
     return value
+
+
+def _parse_ects(value: Any) -> tuple[Decimal | None, str | None]:
+    """Parse an optional ECTS value, accepting a Danish decimal comma ("7,5")."""
+    if value is None:
+        return None, None
+    if isinstance(value, bool):
+        return None, "ects must be a number"
+    text = value.strip().replace(",", ".") if isinstance(value, str) else str(value)
+    try:
+        ects = Decimal(text)
+    except (InvalidOperation, ValueError):
+        return None, "ects must be a number"
+    if not ects.is_finite() or not Decimal("0") < ects <= Decimal("120"):
+        return None, "ects must be greater than 0 and at most 120"
+    return ects, None
+
+
+def _parse_include(arguments: dict[str, Any]) -> tuple[list[str], str | None]:
+    value = arguments.get("include")
+    if value is None:
+        return [], None
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        return [], "include must be a list of field names"
+    fields = list(dict.fromkeys(item.strip().casefold() for item in value))
+    unknown = [field for field in fields if field not in _INCLUDE_FIELDS]
+    if unknown:
+        return [], (
+            f"include contains unknown fields: {', '.join(unknown)}; "
+            f"allowed fields are {', '.join(_INCLUDE_FIELDS)}"
+        )
+    return fields, None
+
+
+def _localized(course: Any, field: str, language: str | None) -> Any:
+    """Prefer the requested language, then the other language, then the generic value."""
+    primary, fallback = ("da", "en") if language == "da" else ("en", "da")
+    return (
+        getattr(course, f"{field}_{primary}")
+        or getattr(course, f"{field}_{fallback}")
+        or getattr(course, field)
+    )
+
+
+def _course_extras(course: Any, include: list[str], language: str | None) -> dict[str, Any]:
+    return {
+        field: (
+            _localized(course, field, language)
+            if field in _LOCALIZED_INCLUDE_FIELDS
+            else getattr(course, field)
+        )
+        for field in include
+    }
+
+
+def _course_details_by_number(
+    session: Any,
+    course_numbers: list[str | None],
+    academic_year: str,
+    include: list[str],
+    language: str | None,
+) -> dict[str, dict[str, Any]]:
+    """Load include fields for course numbers referenced by a plan with one query."""
+    numbers = sorted({number for number in course_numbers if number})
+    if not include or not numbers:
+        return {}
+
+    from app.models.course import Course
+    from sqlalchemy import select
+
+    courses = session.scalars(
+        select(Course).where(
+            Course.course_number.in_(numbers),
+            Course.academic_year == academic_year,
+        )
+    )
+    return {
+        course.course_number: _course_extras(course, include, language)
+        for course in courses
+    }
+
+
+def _close_matches(
+    query: str,
+    candidates: list[tuple[str, list[str] | None]],
+    limit: int = 5,
+) -> list[str]:
+    """Suggest names whose name or alias resembles the query, without choosing one."""
+    names_by_label: dict[str, str] = {}
+    for name, aliases in candidates:
+        for label in [name, *(aliases or [])]:
+            names_by_label.setdefault(label.casefold(), name)
+    matches = difflib.get_close_matches(
+        query.casefold(), list(names_by_label), n=limit * 3, cutoff=0.4
+    )
+    return list(dict.fromkeys(names_by_label[match] for match in matches))[:limit]
 
 
 def _course_data(course: Any, response_language: str | None) -> dict[str, Any]:
     """Serialize one course consistently for single and batch lookups."""
-    if response_language == "da":
-        localized_title = course.title_da or course.title_en or course.title
-        localized_description = course.description_da or course.description_en or course.description
-        localized_content = course.content_da or course.content_en or course.content
-        localized_objectives = (
-            course.learning_objectives_da
-            or course.learning_objectives_en
-            or course.learning_objectives
-        )
-        localized_prerequisites = (
-            course.prerequisites_da or course.prerequisites_en or course.prerequisites
-        )
-    else:
-        localized_title = course.title_en or course.title_da or course.title
-        localized_description = course.description_en or course.description_da or course.description
-        localized_content = course.content_en or course.content_da or course.content
-        localized_objectives = (
-            course.learning_objectives_en
-            or course.learning_objectives_da
-            or course.learning_objectives
-        )
-        localized_prerequisites = (
-            course.prerequisites_en or course.prerequisites_da or course.prerequisites
-        )
+    localized_title = _localized(course, "title", response_language)
+    localized_description = _localized(course, "description", response_language)
+    localized_content = _localized(course, "content", response_language)
+    localized_objectives = _localized(course, "learning_objectives", response_language)
+    localized_prerequisites = _localized(course, "prerequisites", response_language)
 
     return {
         "course_number": course.course_number,
@@ -423,15 +591,17 @@ def _handle_get_course(arguments: dict[str, Any]) -> dict[str, Any]:
         if not course:
             return {"error": f"Course {course_number} not found in {academic_year}"}
 
-        return _course_data(course, arguments.get("response_language"))
+        return _course_data(
+            course, _normalize_choice(arguments.get("response_language"), _LANGUAGE_ALIASES)
+        )
     finally:
         session.close()
 
 
 def _handle_get_courses(arguments: dict[str, Any]) -> dict[str, Any]:
     course_numbers = arguments.get("course_numbers")
-    if not isinstance(course_numbers, list) or not 1 <= len(course_numbers) <= 20:
-        return {"error": "course_numbers must contain between 1 and 20 course numbers"}
+    if not isinstance(course_numbers, list) or not 1 <= len(course_numbers) <= 50:
+        return {"error": "course_numbers must contain between 1 and 50 course numbers"}
     if any(
         not isinstance(number, str) or not re.fullmatch(r"[0-9]{5}", number)
         for number in course_numbers
@@ -441,7 +611,7 @@ def _handle_get_courses(arguments: dict[str, Any]) -> dict[str, Any]:
     academic_year = _academic_year(arguments)
     if academic_year is None:
         return {"error": "academic_year must contain consecutive years, e.g. 2026-2027"}
-    response_language = arguments.get("response_language")
+    response_language = _normalize_choice(arguments.get("response_language"), _LANGUAGE_ALIASES)
     if response_language not in {None, "da", "en"}:
         return {"error": "response_language must be 'da' or 'en'"}
 
@@ -483,24 +653,25 @@ def _handle_search_courses(arguments: dict[str, Any]) -> dict[str, Any]:
     academic_year = _academic_year(arguments)
     if academic_year is None:
         return {"error": "academic_year must contain consecutive years, e.g. 2026-2027"}
-    level = arguments.get("level")
-    search_language = arguments.get("search_language")
+    level = _normalize_choice(arguments.get("level"), _LEVEL_ALIASES)
+    search_language = _normalize_choice(arguments.get("search_language"), _LANGUAGE_ALIASES)
     if search_language not in {"da", "en"}:
         return {"error": "search_language must be 'da' or 'en'"}
     result_mode = arguments.get("result_mode", "summary")
     if result_mode not in {"summary", "all"}:
         return {"error": "result_mode must be 'summary' or 'all'"}
+    max_limit = 20 if result_mode == "summary" else 100
     try:
-        default_limit = 10 if result_mode == "summary" else 20
-        limit = max(1, min(int(arguments.get("limit", default_limit)), 20))
+        default_limit = 10 if result_mode == "summary" else 100
+        limit = max(1, min(int(arguments.get("limit", default_limit)), max_limit))
     except (TypeError, ValueError):
-        return {"error": "limit must be an integer between 1 and 20"}
+        return {"error": f"limit must be an integer between 1 and {max_limit}"}
     offset = arguments.get("offset", 0)
     if isinstance(offset, bool) or not isinstance(offset, int) or offset < 0:
         return {"error": "offset must be a non-negative integer"}
     if result_mode == "summary" and offset != 0:
         return {"error": "offset can only be used with result_mode='all'"}
-    language = arguments.get("language")
+    language = _normalize_choice(arguments.get("language"), _TEACHING_LANGUAGE_ALIASES)
     if language not in {None, "English", "Danish"}:
         return {"error": "language must be English or Danish"}
     period = arguments.get("period")
@@ -511,12 +682,12 @@ def _handle_search_courses(arguments: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(department, str) or not department.strip():
             return {"error": "department must be a non-empty string"}
         department = department.strip()
-    try:
-        ects = Decimal(str(arguments["ects"])) if arguments.get("ects") is not None else None
-    except (InvalidOperation, ValueError):
-        return {"error": "ects must be a number"}
-    if ects is not None and not Decimal("0") < ects <= Decimal("120"):
-        return {"error": "ects must be greater than 0 and at most 120"}
+    ects, ects_error = _parse_ects(arguments.get("ects"))
+    if ects_error:
+        return {"error": ects_error}
+    include, include_error = _parse_include(arguments)
+    if include_error:
+        return {"error": include_error}
 
     from app.database import SessionLocal
     from app.services.department_service import display_department
@@ -567,6 +738,7 @@ def _handle_search_courses(arguments: dict[str, Any]) -> dict[str, Any]:
                     course.department_code,
                 ),
                 "source_url": course.source_url,
+                **_course_extras(course, include, search_language),
             }
             for course, _score in selected_courses
         ]
@@ -594,24 +766,22 @@ def _handle_get_new_courses(arguments: dict[str, Any]) -> dict[str, Any]:
     academic_year = _academic_year(arguments)
     if academic_year is None:
         return {"error": "academic_year must contain consecutive years, e.g. 2026-2027"}
-    response_language = arguments.get("response_language")
+    response_language = _normalize_choice(arguments.get("response_language"), _LANGUAGE_ALIASES)
     if response_language not in {"da", "en"}:
         return {"error": "response_language must be 'da' or 'en'"}
-    level = arguments.get("level")
+    level = _normalize_choice(arguments.get("level"), _LEVEL_ALIASES)
     if level not in {None, "BSc", "MSc", "PhD"}:
         return {"error": "level must be BSc, MSc, or PhD"}
     query = str(arguments.get("q") or "").strip()
-    try:
-        ects = Decimal(str(arguments["ects"])) if arguments.get("ects") is not None else None
-    except (InvalidOperation, ValueError):
-        return {"error": "ects must be a number"}
-    if ects is not None and not Decimal("0") < ects <= Decimal("120"):
-        return {"error": "ects must be greater than 0 and at most 120"}
+    ects, ects_error = _parse_ects(arguments.get("ects"))
+    if ects_error:
+        return {"error": ects_error}
+    include, include_error = _parse_include(arguments)
+    if include_error:
+        return {"error": include_error}
     previous_academic_year = None
     if arguments.get("previous_academic_year") is not None:
-        previous_academic_year = _academic_year(
-            {"academic_year": arguments["previous_academic_year"]}
-        )
+        previous_academic_year = _normalize_academic_year(arguments["previous_academic_year"])
         if previous_academic_year is None:
             return {
                 "error": "previous_academic_year must contain consecutive years, e.g. 2025-2026"
@@ -655,6 +825,7 @@ def _handle_get_new_courses(arguments: dict[str, Any]) -> dict[str, Any]:
                     "classification": item.classification,
                     "previous_course_numbers": list(item.previous_course_numbers),
                     "source_url": course.source_url,
+                    **_course_extras(course, include, response_language),
                 }
             )
         return {
@@ -680,9 +851,15 @@ def _handle_get_study_plan(arguments: dict[str, Any]) -> dict[str, Any]:
     academic_year = _academic_year(arguments)
     if academic_year is None:
         return {"error": "academic_year must contain consecutive years, e.g. 2026-2027"}
-    degree_type = arguments.get("degree_type")
+    degree_type = _normalize_choice(arguments.get("degree_type"), _DEGREE_TYPE_ALIASES)
     if degree_type not in (None, "Bachelor", "Master"):
         return {"error": "degree_type must be Bachelor or Master"}
+    response_language = _normalize_choice(arguments.get("response_language"), _LANGUAGE_ALIASES)
+    if response_language not in {None, "da", "en"}:
+        return {"error": "response_language must be 'da' or 'en'"}
+    include, include_error = _parse_include(arguments)
+    if include_error:
+        return {"error": include_error}
 
     from app.database import SessionLocal
     from app.models.study_plan import StudyPlanRequirement, StudyPlanRequirementCourse, StudyPlanSection, StudyProgram
@@ -729,7 +906,13 @@ def _handle_get_study_plan(arguments: dict[str, Any]) -> dict[str, Any]:
         program = programs[0] if programs else None
 
         if not program:
-            return {"error": "Study program not found"}
+            candidates = session.execute(
+                select(StudyProgram.name, StudyProgram.aliases).where(*filters)
+            ).all()
+            return {
+                "error": "Study program not found",
+                "suggestions": _close_matches(program_name, [tuple(row) for row in candidates]),
+            }
 
         sections = []
         for section in program.sections:
@@ -773,7 +956,7 @@ def _handle_get_study_plan(arguments: dict[str, Any]) -> dict[str, Any]:
             }
             sections.append(section_data)
 
-        return {
+        result = {
             "program_name": program.name,
             "degree_type": program.degree_type,
             "academic_year": program.academic_year or academic_year,
@@ -783,6 +966,19 @@ def _handle_get_study_plan(arguments: dict[str, Any]) -> dict[str, Any]:
             "valid_to_year": program.valid_to_year,
             "sections": sections,
         }
+        if include:
+            referenced_numbers = [
+                course["course_number"]
+                for section in sections
+                for course in [
+                    *section["courses"],
+                    *(c for r in section["requirements"] for c in r["courses"]),
+                ]
+            ]
+            result["course_details"] = _course_details_by_number(
+                session, referenced_numbers, academic_year, include, response_language
+            )
+        return result
     finally:
         session.close()
 
@@ -795,6 +991,12 @@ def _handle_get_specializations(arguments: dict[str, Any]) -> dict[str, Any]:
     if academic_year is None:
         return {"error": "academic_year must contain consecutive years, e.g. 2026-2027"}
     specialization_name = str(arguments.get("specialization_name", "")).strip()
+    response_language = _normalize_choice(arguments.get("response_language"), _LANGUAGE_ALIASES)
+    if response_language not in {None, "da", "en"}:
+        return {"error": "response_language must be 'da' or 'en'"}
+    include, include_error = _parse_include(arguments)
+    if include_error:
+        return {"error": include_error}
 
     from app.database import SessionLocal
     from app.models.specialization import (
@@ -841,7 +1043,15 @@ def _handle_get_specializations(arguments: dict[str, Any]) -> dict[str, Any]:
         if len(programs) > 1:
             return {"error": "Study program name is ambiguous", "matches": [item.name for item in programs]}
         if not programs:
-            return {"error": "Study program not found"}
+            candidates = session.execute(
+                select(StudyProgram.name, StudyProgram.aliases).where(
+                    year_filter, StudyProgram.degree_type == "Master"
+                )
+            ).all()
+            return {
+                "error": "Study program not found",
+                "suggestions": _close_matches(program_name, [tuple(row) for row in candidates]),
+            }
         program = programs[0]
 
         filters = [StudySpecialization.program_id == program.id]
@@ -862,9 +1072,16 @@ def _handle_get_specializations(arguments: dict[str, Any]) -> dict[str, Any]:
             ).unique()
         )
         if specialization_name and not specializations:
-            return {"error": "Specialization not found", "program_name": program.name}
+            available = session.scalars(
+                select(StudySpecialization.name).where(StudySpecialization.program_id == program.id)
+            ).all()
+            return {
+                "error": "Specialization not found",
+                "program_name": program.name,
+                "available_specializations": list(available),
+            }
 
-        return {
+        result = {
             "program_name": program.name,
             "academic_year": program.academic_year or academic_year,
             "specializations_are_optional": True,
@@ -915,6 +1132,19 @@ def _handle_get_specializations(arguments: dict[str, Any]) -> dict[str, Any]:
                 for specialization in specializations
             ],
         }
+        if include:
+            referenced_numbers = [
+                course["course_number"]
+                for specialization in result["specializations"]
+                for course in [
+                    *specialization["courses"],
+                    *(c for r in specialization["requirements"] for c in r["courses"]),
+                ]
+            ]
+            result["course_details"] = _course_details_by_number(
+                session, referenced_numbers, academic_year, include, response_language
+            )
+        return result
     finally:
         session.close()
 
@@ -942,6 +1172,35 @@ def _json_result(data: dict[str, Any], is_error: bool = False) -> CallToolResult
     )
 
 
+def _log_tool_call(
+    name: str,
+    arguments: dict[str, Any],
+    result: CallToolResult,
+    duration_seconds: float,
+) -> None:
+    """Log one line per tool call so calls per question can be measured.
+
+    Only argument names and include fields are logged, never free-text values
+    such as the user's search query.
+    """
+    include = arguments.get("include")
+    include_fields = (
+        [field for field in include if field in _INCLUDE_FIELDS]
+        if isinstance(include, list)
+        else []
+    )
+    response_chars = sum(len(getattr(item, "text", "")) for item in result.content)
+    logger.info(
+        "mcp_tool_call tool=%s arguments=%s include=%s is_error=%s response_chars=%d duration_ms=%d",
+        name,
+        ",".join(sorted(arguments)),
+        ",".join(include_fields) or "-",
+        result.is_error,
+        response_chars,
+        round(duration_seconds * 1000),
+    )
+
+
 # ---------------------------------------------------------------------------
 # Callback handlers for Server.__init__
 # ---------------------------------------------------------------------------
@@ -960,17 +1219,21 @@ async def _on_call_tool(
 ) -> CallToolResult:
     name = params.name
     arguments: dict[str, Any] = params.arguments or {}
+    started = time.perf_counter()
 
     handler = _TOOL_HANDLERS.get(name)
     if handler is None:
-        return _json_result({"error": f"Unknown tool: {name}"}, is_error=True)
+        result = _json_result({"error": f"Unknown tool: {name}"}, is_error=True)
+    else:
+        try:
+            data = await asyncio.to_thread(handler, arguments)
+            result = _json_result(data, is_error="error" in data)
+        except Exception as exc:
+            logger.exception("Tool '%s' failed", name)
+            result = _json_result({"error": f"Tool execution failed: {exc}"}, is_error=True)
 
-    try:
-        result = await asyncio.to_thread(handler, arguments)
-        return _json_result(result, is_error="error" in result)
-    except Exception as exc:
-        logger.exception("Tool '%s' failed", name)
-        return _json_result({"error": f"Tool execution failed: {exc}"}, is_error=True)
+    _log_tool_call(name, arguments, result, time.perf_counter() - started)
+    return result
 
 
 # ---------------------------------------------------------------------------

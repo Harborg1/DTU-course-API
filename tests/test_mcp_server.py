@@ -130,7 +130,7 @@ def test_discovery_get_courses_schema(test_client):
     tools = response.json()["result"]["tools"]
     courses_tool = next(t for t in tools if t["name"] == "get_courses")
     assert "course_numbers" in courses_tool["inputSchema"]["required"]
-    assert courses_tool["inputSchema"]["properties"]["course_numbers"]["maxItems"] == 20
+    assert courses_tool["inputSchema"]["properties"]["course_numbers"]["maxItems"] == 50
     assert "academic_year" in courses_tool["inputSchema"]["required"]
 
 
@@ -379,7 +379,7 @@ def test_get_courses_returns_requested_courses_in_one_call(db_session):
     assert all(course["level"] == "MSc" for course in content["courses"])
 
 
-@pytest.mark.parametrize("course_numbers", [[], ["abcde"], ["02450"] * 21, "02450"])
+@pytest.mark.parametrize("course_numbers", [[], ["abcde"], ["02450"] * 51, "02450"])
 def test_get_courses_rejects_invalid_course_number_lists(course_numbers):
     from app.mcp_server.server import _handle_get_courses
 
@@ -725,3 +725,347 @@ def test_unknown_tool_returns_error(test_client):
     body = response.json()
     content = json.loads(body["result"]["content"][0]["text"])
     assert "error" in content
+
+
+# ---------------------------------------------------------------------------
+# Fewer tool calls: include fields, larger pages, input normalization, logging
+# ---------------------------------------------------------------------------
+
+
+def _tool_content(response) -> dict:
+    return json.loads(response.json()["result"]["content"][0]["text"])
+
+
+def _course_with_details(course_number: str, academic_year: str = "2026-2027", **kwargs):
+    return _make_course(
+        course_number,
+        academic_year,
+        prerequisites_en="Basic programming",
+        prerequisites_da="Grundlæggende programmering",
+        learning_objectives_en="Train a classifier",
+        learning_objectives_da="Træne en klassifikator",
+        exam="Written exam",
+        evaluation="7-step scale",
+        **kwargs,
+    )
+
+
+def test_discovery_exposes_include_on_list_tools():
+    from app.mcp_server.server import ALL_TOOLS, _INCLUDE_FIELDS
+
+    tools = {tool.name: tool.input_schema for tool in ALL_TOOLS}
+    for name in ("search_courses", "get_new_courses", "get_study_plan", "get_specializations"):
+        include = tools[name]["properties"]["include"]
+        assert include["items"]["enum"] == list(_INCLUDE_FIELDS)
+        assert "include" not in tools[name]["required"]
+    assert tools["search_courses"]["properties"]["limit"]["maximum"] == 100
+
+
+@pytest.mark.parametrize(("language", "prerequisites"), [
+    ("en", "Basic programming"),
+    ("da", "Grundlæggende programmering"),
+])
+def test_search_courses_include_returns_localized_fields(test_client, db_session, language, prerequisites):
+    db_session.add(_course_with_details("02450"))
+    db_session.commit()
+
+    content = _tool_content(_send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {
+            "q": "machine learning",
+            "academic_year": "2026-2027",
+            "search_language": language,
+            "include": ["prerequisites", "exam"],
+        },
+    }))
+
+    course = content["courses"][0]
+    assert course["prerequisites"] == prerequisites
+    assert course["exam"] == "Written exam"
+    assert "learning_objectives" not in course
+
+
+def test_search_courses_without_include_keeps_response_shape(test_client, db_session):
+    db_session.add(_course_with_details("02450"))
+    db_session.commit()
+
+    content = _tool_content(_send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {"q": "machine learning", "academic_year": "2026-2027", "search_language": "en"},
+    }))
+
+    assert set(content["courses"][0]) == {
+        "course_number", "title", "description", "ects", "level", "language",
+        "period", "schedule", "department", "source_url",
+    }
+
+
+@pytest.mark.parametrize("include", [["grades"], [1], {"exam": True}])
+def test_search_courses_rejects_invalid_include(test_client, include):
+    content = _tool_content(_send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {
+            "q": "machine learning",
+            "academic_year": "2026-2027",
+            "search_language": "en",
+            "include": include,
+        },
+    }))
+
+    assert "include" in content["error"]
+
+
+def test_search_courses_all_mode_returns_up_to_100_courses_per_page(test_client, db_session):
+    db_session.add_all([_make_course(f"01{index:03d}") for index in range(25)])
+    db_session.commit()
+
+    content = _tool_content(_send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {
+            "q": "machine learning",
+            "academic_year": "2026-2027",
+            "search_language": "en",
+            "result_mode": "all",
+        },
+    }))
+
+    assert content["returned"] == 25
+    assert content["next_offset"] is None
+
+
+def test_get_courses_accepts_up_to_50_course_numbers(db_session):
+    from app.mcp_server.server import _handle_get_courses
+
+    db_session.add(_make_course("02450"))
+    db_session.commit()
+    numbers = ["02450", *(f"9{index:04d}" for index in range(49))]
+    factory = sessionmaker(bind=db_session.get_bind(), expire_on_commit=False)
+
+    with patch("app.database.SessionLocal", factory):
+        content = _handle_get_courses({"course_numbers": numbers, "academic_year": "2026-2027"})
+
+    assert content["requested"] == 50
+    assert content["returned"] == 1
+
+
+def test_get_new_courses_include_adds_fields(db_session, monkeypatch):
+    import app.database
+    from app.mcp_server.server import _handle_get_new_courses
+
+    db_session.add_all([_make_course("01001", "2025-2026"), _course_with_details("01003")])
+    db_session.commit()
+    monkeypatch.setattr(
+        app.database,
+        "SessionLocal",
+        sessionmaker(bind=db_session.get_bind(), expire_on_commit=False),
+    )
+
+    content = _handle_get_new_courses({
+        "academic_year": "2026-2027",
+        "response_language": "da",
+        "include": ["prerequisites", "evaluation"],
+    })
+
+    course = content["courses"][0]
+    assert course["prerequisites"] == "Grundlæggende programmering"
+    assert course["evaluation"] == "7-step scale"
+
+
+def _study_plan(course_numbers: list[str]):
+    from app.models.study_plan import (
+        StudyPlanCourse,
+        StudyPlanRequirement,
+        StudyPlanRequirementCourse,
+        StudyPlanSection,
+        StudyProgram,
+    )
+
+    program = StudyProgram(
+        slug="software-technology",
+        name="Software Technology",
+        degree_type="Bachelor",
+        aliases=["Softwareteknologi"],
+        academic_year="2026-2027",
+        source_url="https://example.test/software-technology",
+        content_hash="a" * 64,
+    )
+    section = StudyPlanSection(program=program, name="Mandatory courses", position=0)
+    plan_courses = [
+        StudyPlanCourse(
+            program=program,
+            section=section,
+            course_number=number,
+            title=f"Course {number}",
+            ects=5,
+            ects_options=[],
+            requirement_role="mandatory",
+            position=position,
+        )
+        for position, number in enumerate(course_numbers)
+    ]
+    requirement = StudyPlanRequirement(
+        program=program,
+        section=section,
+        requirement_type="all_of",
+        description="Take all courses",
+        position=0,
+    )
+    requirement.course_links = [StudyPlanRequirementCourse(course=course) for course in plan_courses]
+    return program
+
+
+def test_get_study_plan_include_returns_course_details_once_per_course(db_session):
+    from app.mcp_server.server import _handle_get_study_plan
+
+    db_session.add_all([_study_plan(["02450", "99999"]), _course_with_details("02450")])
+    db_session.commit()
+    factory = sessionmaker(bind=db_session.get_bind(), expire_on_commit=False)
+
+    with patch("app.database.SessionLocal", factory):
+        content = _handle_get_study_plan({
+            "program_name": "Software Technology",
+            "academic_year": "2026-2027",
+            "include": ["prerequisites"],
+            "response_language": "en",
+        })
+
+    assert content["course_details"] == {"02450": {"prerequisites": "Basic programming"}}
+    assert "prerequisites" not in content["sections"][0]["courses"][0]
+
+
+def test_get_study_plan_without_include_has_no_course_details(db_session):
+    from app.mcp_server.server import _handle_get_study_plan
+
+    db_session.add(_study_plan(["02450"]))
+    db_session.commit()
+    factory = sessionmaker(bind=db_session.get_bind(), expire_on_commit=False)
+
+    with patch("app.database.SessionLocal", factory):
+        content = _handle_get_study_plan({"program_name": "Software Technology", "academic_year": "2026-2027"})
+
+    assert "course_details" not in content
+
+
+def test_get_study_plan_not_found_suggests_close_names_without_choosing(db_session):
+    from app.mcp_server.server import _handle_get_study_plan
+
+    db_session.add(_study_plan(["02450"]))
+    db_session.commit()
+    factory = sessionmaker(bind=db_session.get_bind(), expire_on_commit=False)
+
+    with patch("app.database.SessionLocal", factory):
+        content = _handle_get_study_plan({"program_name": "Sofware Tecnology", "academic_year": "2026/2027"})
+
+    assert content["error"] == "Study program not found"
+    assert content["suggestions"] == ["Software Technology"]
+    assert "sections" not in content
+
+
+@pytest.mark.parametrize("value", [
+    "2026-2027", "2026/2027", "2026\u20132027", "2026-27", "26/27", " 2026 / 2027 ",
+])
+def test_academic_year_spellings_are_normalized(value):
+    from app.mcp_server.server import _normalize_academic_year
+
+    assert _normalize_academic_year(value) == "2026-2027"
+
+
+@pytest.mark.parametrize("value", ["2026-2028", "2026", "abc", "2027-2026", None, 2026])
+def test_invalid_academic_years_are_still_rejected(value):
+    from app.mcp_server.server import _normalize_academic_year
+
+    assert _normalize_academic_year(value) is None
+
+
+def test_century_rollover_academic_year_is_normalized():
+    from app.mcp_server.server import _normalize_academic_year
+
+    assert _normalize_academic_year("2099/00") == "2099-2100"
+
+
+@pytest.mark.parametrize(("aliases_name", "value", "expected"), [
+    ("_LANGUAGE_ALIASES", "da-DK", "da"),
+    ("_LANGUAGE_ALIASES", "Dansk", "da"),
+    ("_LANGUAGE_ALIASES", "English", "en"),
+    ("_LEVEL_ALIASES", "Master", "MSc"),
+    ("_LEVEL_ALIASES", "kandidat", "MSc"),
+    ("_LEVEL_ALIASES", "Bachelor", "BSc"),
+    ("_DEGREE_TYPE_ALIASES", "MSc", "Master"),
+    ("_DEGREE_TYPE_ALIASES", "kandidat", "Master"),
+    ("_DEGREE_TYPE_ALIASES", "BSc", "Bachelor"),
+    ("_LANGUAGE_ALIASES", "fr", "fr"),
+])
+def test_choice_spellings_are_normalized(aliases_name, value, expected):
+    import app.mcp_server.server as server
+
+    assert server._normalize_choice(value, getattr(server, aliases_name)) == expected
+
+
+def test_ects_accepts_danish_decimal_comma():
+    from decimal import Decimal
+
+    from app.mcp_server.server import _parse_ects
+
+    assert _parse_ects("7,5") == (Decimal("7.5"), None)
+    assert _parse_ects(None) == (None, None)
+
+
+@pytest.mark.parametrize("value", ["abc", "NaN", 0, 121, True])
+def test_invalid_ects_is_still_rejected(value):
+    from app.mcp_server.server import _parse_ects
+
+    ects, error = _parse_ects(value)
+    assert ects is None
+    assert error
+
+
+def test_search_courses_accepts_common_input_spellings(test_client, db_session):
+    db_session.add(_make_course("02450"))
+    db_session.commit()
+
+    content = _tool_content(_send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {
+            "q": "beslutningstræer",
+            "academic_year": "2026/2027",
+            "search_language": "da-DK",
+            "level": "Master",
+            "ects": "5,0",
+        },
+    }))
+
+    assert "error" not in content
+    assert content["search_language"] == "da"
+    assert [course["course_number"] for course in content["courses"]] == ["02450"]
+
+
+def test_search_courses_still_rejects_unknown_language(test_client):
+    content = _tool_content(_send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {"q": "x", "academic_year": "2026-2027", "search_language": "fr"},
+    }))
+
+    assert "search_language" in content["error"]
+
+
+def test_tool_calls_are_logged_without_free_text(test_client, caplog):
+    import logging
+
+    caplog.set_level(logging.INFO, logger="app.mcp_server.server")
+
+    _send_jsonrpc(test_client, "tools/call", {
+        "name": "search_courses",
+        "arguments": {
+            "q": "secret student topic",
+            "academic_year": "2026-2027",
+            "search_language": "en",
+            "include": ["exam"],
+        },
+    })
+
+    lines = [record.getMessage() for record in caplog.records if "mcp_tool_call" in record.getMessage()]
+    assert len(lines) == 1
+    assert "tool=search_courses" in lines[0]
+    assert "include=exam" in lines[0]
+    assert "is_error=False" in lines[0]
+    assert "secret student topic" not in lines[0]

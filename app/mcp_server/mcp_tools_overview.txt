@@ -45,12 +45,12 @@ Kode fra resten af projektet:
 2. get_courses
 --------------
 Formaal:
-Henter detaljer for mellem 1 og 20 kendte kursusnumre i ét samlet opslag. Det
+Henter detaljer for mellem 1 og 50 kendte kursusnumre i ét samlet opslag. Det
 er nyttigt, naar modellen skal sammenligne eller klassificere kurser, der
 allerede er fundet.
 
 Obligatoriske argumenter:
-- course_numbers: En liste med 1-20 femcifrede kursusnumre.
+- course_numbers: En liste med 1-50 femcifrede kursusnumre.
 - academic_year: Studieaaret.
 
 Valgfrit argument:
@@ -86,9 +86,10 @@ Valgfrie argumenter:
 - language: Kursets undervisningssprog, "English" eller "Danish".
 - result_mode: "summary" for et afgrænset udvalg af de bedste matches eller
   "all" for en komplet, pagineret søgning. Standardværdien er "summary".
-- limit: 1-20 resultater. Standardværdien er 10 i summary-tilstand og 20 i
-  all-tilstand.
+- limit: Op til 20 resultater i summary-tilstand (standard 10) og op til 100
+  pr. side i all-tilstand (standard 100).
 - offset: Startposition til paginering i all-tilstand.
+- include: Ekstra kursusfelter pr. resultat, se "Ekstra felter med include".
 
 Summary-tilstand begrænser databaseforespørgslerne til de bedste kandidater og
 returnerer ikke next_offset. All-tilstand bevarer den komplette søgning og
@@ -121,6 +122,7 @@ Valgfrie argumenter:
 - q: Emnefilter.
 - ects: Eksakt ECTS-filter.
 - limit: 1-200 kurser, som standard 200.
+- include: Ekstra kursusfelter pr. kursus, se "Ekstra felter med include".
 
 Svaret indeholder blandt andet klassifikationen for hvert kursus samt antal
 helt nye og omnummererede kurser.
@@ -141,12 +143,16 @@ Obligatoriske argumenter:
 - program_name: Uddannelsens navn.
 - academic_year: Studieaaret.
 
-Valgfrit argument:
+Valgfrie argumenter:
 - degree_type: "Bachelor" eller "Master".
+- include: Ekstra kursusfelter for planens kurser. De returneres én gang pr.
+  kursusnummer i course_details, se "Ekstra felter med include".
+- response_language: "da" eller "en" for include-felterne.
 
 Der soeges foerst efter et praecist navn og derefter efter et delvist match. Et
 tvetydigt navn returnerer en liste over mulige matches i stedet for at vaelge
-vilkaarligt.
+vilkaarligt. Findes uddannelsen ikke, returneres op til fem lignende
+uddannelsesnavne i suggestions. Serveren vaelger aldrig selv blandt dem.
 
 Kode fra resten af projektet:
 - app.database.SessionLocal
@@ -171,9 +177,16 @@ Obligatoriske argumenter:
 - program_name: Navnet paa kandidatuddannelsen.
 - academic_year: Studieaaret.
 
-Valgfrit argument:
+Valgfrie argumenter:
 - specialization_name: Navnet paa en bestemt specialisering. Udelades det,
   returneres alle specialiseringer paa uddannelsen.
+- include: Ekstra kursusfelter for de listede kurser i course_details, se
+  "Ekstra felter med include".
+- response_language: "da" eller "en" for include-felterne.
+
+Findes uddannelsen ikke, returneres lignende kandidatuddannelser i suggestions.
+Findes specialiseringen ikke, returneres alle uddannelsens specialiseringer i
+available_specializations.
 
 Svaret skelner mellem obligatoriske kurser, valgmuligheder, anbefalede kurser
 og historiske eller nedlagte kurser. En specialisering markeres som valgfri og
@@ -191,6 +204,24 @@ Kode fra resten af projektet:
 Databaseforespoergslen for dette tool ligger direkte i server.py.
 
 
+EKSTRA FELTER MED INCLUDE
+=========================
+
+Copilot Studio afregner pr. tool-kald. search_courses, get_new_courses,
+get_study_plan og get_specializations tager derfor et valgfrit include-argument,
+saa modellen kan faa de noedvendige kursusdetaljer i samme kald i stedet for at
+kalde get_courses bagefter.
+
+Tilladte felter: prerequisites, mandatory_prerequisites, exam, evaluation,
+learning_objectives og content. Tekstfelterne lokaliseres efter tool'ets
+sprogargument. Ukendte felter giver en fejl. Uden include er svarene uaendrede.
+
+- search_courses og get_new_courses tilfoejer felterne direkte paa hvert kursus.
+- get_study_plan og get_specializations henter felterne med ét samlet
+  databaseopslag for det valgte studieaar og returnerer dem i course_details,
+  noeglet paa kursusnummer. Kurser, der ikke findes i kursustabellen, udelades.
+
+
 FAELLES KODE I SERVER.PY
 ========================
 
@@ -200,6 +231,15 @@ JSON Schema-definitionerne oeverst i server.py beskriver de argumenter, som
 MCP-klienten maa sende. Handlerne foretager derudover runtime-validering. Den
 lokale _academic_year-funktion sikrer eksempelvis baade formatet YYYY-YYYY og,
 at det andet aar er det foerste aar plus én.
+
+Aabenlyse formatfejl rettes i stedet for at blive afvist, saa et fejlet kald
+ikke udloeser et nyt (betalt) kald:
+- academic_year: 2026/2027, 2026–2027, 2026-27 og 26/27 bliver til 2026-2027.
+- Sprog: da-DK, dansk og danish bliver til da; en-GB og english bliver til en.
+- level: Master og kandidat bliver til MSc; Bachelor bliver til BSc.
+- degree_type: MSc og kandidat bliver til Master; BSc bliver til Bachelor.
+- ects: "7,5" bliver til 7.5.
+Alt andet valideres som foer.
 
 Tool-routing
 ------------
@@ -220,6 +260,17 @@ Serialisering og fejl
 _json_result konverterer handlerens dictionary til JSON-tekst. Hvis resultatet
 indeholder noeglen "error", markeres MCP-resultatet som en fejl. Uventede
 exceptions logges og returneres som en generel tool-fejl.
+
+Logning af tool-kald
+--------------------
+_on_call_tool logger én linje pr. kald, saa antallet af kald pr. spoergsmaal
+kan maales:
+
+  mcp_tool_call tool=search_courses arguments=academic_year,include,q,...
+  include=exam is_error=False response_chars=5123 duration_ms=84
+
+Kun argumentnavne og include-felter logges, aldrig fritekst som brugerens
+soegeord.
 
 Transport og sikkerhed
 ----------------------
