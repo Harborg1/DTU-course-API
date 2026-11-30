@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="27051" University="dtu" LastUpdated="2026-03-12+01:00" Volume="2026/2027">
+      <Course CourseCode="27051" University="dtu" LastUpdated="2026-11-17+01:00" Volume="2026/2027">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_BSC" />
         <Title Lang="da-DK" Title="Mikroorganismers diversitet og anvendelse" />
@@ -34,15 +34,15 @@
           <Description>
             <GivenName>Lone</GivenName>
             <FamilyName>Gram</FamilyName>
-            <Email>gram@bio.dtu.dk</Email>
+            <Email>gram@dtu.dk</Email>
           </Description>
         </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
           <Evaluation EvaluationKey="GLOB_INTERN" />
           <Assessment>
-            <Pre_Def_List AssessmentKey="Oral_Exam" Show="true" />
-            <Supp_Txt Lang="da-DK" Txt="De mundtlige eksamener vil foregå over flere dage (afhængigt af antallet af tilmeldinger). Dette betyder, at der vil blive udbudt forskellige eksamensdatoer, typisk dagen før og/eller efter den oficielle eksamensdato." Show="true" />
-            <Supp_Txt Lang="en-GB" Txt="The oral examinations will take place over several days (depending on the number of students). This means that additional days for the oral examination will be offered, typically the day before and/or after the official examination date." Show="true" />
+            <Pre_Def_List AssessmentKey="Oral_Exam_And_Exercises" Show="true" />
+            <Supp_Txt Lang="da-DK" Txt="Eksamen afholdes som en poster session. Grupper præsenterer en videnskabelig poster mundtligt. Hver gruppe afleverer desuden et peer review af en anden gruppes poster med faglige spørgsmål og de respektive svar (tæller som en opagve). Bedømmelsen er en helhedsvurdering af poster, peer review og mundtlig præsentation. Postere afleveres i grupper, men der gives individuel karakter på basis af det enkelte gruppemedlems præstation." Show="true" />
+            <Supp_Txt Lang="en-GB" Txt="The examination is a poster session. Groups present a scientific poster orally. Each group also submits a peer review of another group’s poster, including academic questions and their respective answers (counts as the assignment). The assessment is an overall evaluation of the poster, peer review, and oral presentation. Individual grades are awarded based on the quality of each team member's contribution and performance." Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
           <Aid AidKey="NO_AID" AidSortID="1" />
@@ -143,7 +143,7 @@
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="20" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:22:26.4" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="08:24:16.203" />
         </Record_Info>
       </Course>
     </CourseXml>

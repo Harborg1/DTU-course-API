@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="62708" Volume="2026/2027" University="dtu" LastUpdated="2026-03-13+01:00">
+      <Course CourseCode="62708" Volume="2026/2027" University="dtu" LastUpdated="2026-11-25+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
         <Title Lang="da-DK" Title="Højspænding" />
@@ -50,39 +50,45 @@
         </Sign_Up>
         <Txt Lang="da-DK">
           <Contents>Kurset indeholder følgende delelementer:
-Elektriske felter
-Overslagsmekanismen i gasser ved lavt og højt tryk samt PD-udladninger
-Lynteori
-Teori for vandrebølger
-Beskyttelse mod lynoverspændinger samt 
-Højspændingsprøver  – teori og øvelse</Contents>
-          <Teaching_And_Learning_Methods>Forlæsninger og obligatoriske laboratorieøvelser</Teaching_And_Learning_Methods>
+Generering af AC højspænding
+Generering af DC højspænding
+Generering af lynstødspænding
+Måleteknik: Elektrostatisk volt-meter, kuglegab samt resistiv og kapacitiv spændingsdeler
+Måleteknik: Spændings- og strømtransformer samt Rogowski spole
+Eksperimentel øvelse i højspænding
+Udladning i gasser: Ioniseringsprocesser, elektron emission fra en katode, Townsends første og anden teori
+Udladning i gasser: Lavinedannelse, Paschen’s lov, udvikling af streamere
+Udladning i faste stoffer: Intrinsic gennemslag, termisk gennemslag, dielektriske tab, partielle udladninger
+Udladning i væsker</Contents>
+          <Teaching_And_Learning_Methods>Forlæsninger og obligatorisk laboratorieøvelse</Teaching_And_Learning_Methods>
           <Course_Literature>Der udleveres undervisningsmaterialer af underviseren.</Course_Literature>
-          <Course_Objectives>Efter kurset skal den studerende
-Kunne forstå og analysere højspændingskredsløb 
-Kunne anvende og forstå elektriske felters påvirkning
-Kunne anvende og forstå beregningsmetoder for dimensionering og beskyttelse af elektriske anlæg ved overspændinger/lynnedslag
-Have kendskab til højspændingsprøver</Course_Objectives>
-          <Remark>Sektion for Energiteknologi og computer science
+          <Course_Objectives>Kurset skal give den studerende et grundlæggende og solidt fysisk og teknisk fundament for at kunne forstå, analysere og arbejde med højspændingsteknologi. Dette omfatter forståelse af principperne bag generering og måling af højspænding samt indsigt i de grundlæggende fysiske udladningsprocesser i gasser, væsker og faste dielektriske materialer.
+
+Gennem teoretisk undervisning og eksperimentelt arbejde i højspændingslaboratoriet opnår den studerende en forståelse af de fysiske mekanismer, der er afgørende for elektrisk isolation og højspændingssystemers funktion. Denne viden skal danne grundlag for at kunne arbejde med analyse, dimensionering og udvikling af højspændingskomponenter og -systemer, herunder fremtidens højspændingskabler og nye isolationsmaterialer.</Course_Objectives>
+          <DTU_Remark>Godkendt af studieleder Ashraf Fathi Khalil Sulayman</DTU_Remark>
+          <Remark>Sektion for Mekanisk og Elektrisk Teknologi
 Elektrisk Energiteknologi: 4. semester</Remark>
         </Txt>
         <Txt Lang="en-GB">
-          <Contents>The course contains the following parts:
-Electric filters
-Discharge mechanism in gasses at low and high preasure as well as partial discharges
-Lightning theory
-Theory for traveling waves
-Protection for lightning overvoltages
-High voltage testing - theory and practice</Contents>
-          <Teaching_And_Learning_Methods>Lectures and required lab excersises</Teaching_And_Learning_Methods>
+          <Contents>The course covers the following components:
+Generation of AC high voltage
+Generation of DC high voltage
+Generation of lightning impulse voltage
+Measurement techniques: Electrostatic voltmeters, sphere gaps, and resistive and capacitive voltage dividers
+Measurement techniques: Voltage and current transformers, and Rogowski coils
+Experimental exercise in high voltage
+Discharges in gases: Ionization processes, electron emission from a cathode, Townsend’s first and second theories
+Discharges in gases: Avalanche formation, Paschen’s law, development of streamers
+Discharges in solids: Intrinsic breakdown, thermal breakdown, dielectric losses, partial discharges
+Discharges in liquids</Contents>
+          <Teaching_And_Learning_Methods>Lectures and required lab excersise</Teaching_And_Learning_Methods>
           <Course_Literature>Teaching materials are provided by the teacher.</Course_Literature>
-          <Course_Objectives>Following the course will students
-Be able to understand and analyse high voltage circuits
-Be able to understand and analyse  the influence of electric fields
-Could use and understand calculation methods for dimensioning and protection of electrical components at overvoltage  and lightning strikes
-Have knowledge about high voltage testing</Course_Objectives>
-          <Remark>Section of Energy Technology and Computer Science
-Elektrisk Energiteknologi: 4. semester</Remark>
+          <Course_Objectives>The course aims to provide students with a solid, fundamental physical and technical foundation for understanding, analyzing, and working with high-voltage technology. This includes an understanding of the principles behind the generation and measurement of high voltage, as well as insight into the fundamental physical discharge processes occurring in gases, liquids, and solid dielectric materials.
+
+Through theoretical instruction and experimental work in the high-voltage laboratory, students gain an understanding of the physical mechanisms critical to electrical insulation and the operation of high-voltage systems. This knowledge serves as a basis for analyzing, dimensioning, and developing high-voltage components and systems—including future high-voltage cables and new insulating materials.</Course_Objectives>
+          <DTU_Remark>Approved by the Head of Studies Ashraf Fathi Khalil Sulayman</DTU_Remark>
+          <Remark>Section for Mechanical and Electrical Technology
+Electrical Energy Technology: 4th Semester</Remark>
         </Txt>
         <Qualified_Prerequisites>
           <Qualified_Prerequisites_Txt Lang="da-DK" Txt="62773 Elektrofysik 1 er en ekstrem vigtig forudsætning!&#xD;&#xA;62774 Elektrofysik 2 er en ønskelig forudsætning." />
@@ -90,40 +96,40 @@ Elektrisk Energiteknologi: 4. semester</Remark>
           <DTU_CoursesTxt Lang="da-DK" Txt="62773 og evt 62774" />
         </Qualified_Prerequisites>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Forstå den fysiske baggrund for gennemslagsprocessen i gasser" />
-          <Txt Lang="en-GB" Txt="Understand the physical background for electric breakdown in gasses" />
+          <Txt Lang="da-DK" Txt="Analysere systemer til generering af AC højspænding" />
+          <Txt Lang="en-GB" Txt="Analyze systems for generating high-voltage AC" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Forstå den fysiske baggrund for gennemslagsprocessen i isolationsmaterialer, herunder plast og olie" />
-          <Txt Lang="en-GB" Txt="Understand the physical background for electric breakdown in insulation materials like plastics and oil" />
+          <Txt Lang="da-DK" Txt="Analysere systemer til generering af DC højspænding" />
+          <Txt Lang="en-GB" Txt="Analyze systems for generating high-voltage DC" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Have kendskab til beskyttelsesmetoder for overspændinger og især lynoverspændinger" />
-          <Txt Lang="en-GB" Txt="Have knowledge of methods for protection against overvoltages and especially lightning overvoltages" />
+          <Txt Lang="da-DK" Txt="Analysere systemer til generering af lynstødspænding" />
+          <Txt Lang="en-GB" Txt="Analyze systems for generating lightning impulse voltage" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Have kendskab til den fysiske baggrund for eksistensen af partielle udladninger i isolationsmaterialer og kende til målemetoder for samme" />
-          <Txt Lang="en-GB" Txt="Have a knowledge of the physical background for the existence of partial discharges in insulation materials and know methods for measuring these" />
+          <Txt Lang="da-DK" Txt="Anvende højspændings målesystemer (elektrostatisk volt-meter, kuglegab samt resistiv og kapacitiv spændingsdeler)" />
+          <Txt Lang="en-GB" Txt="Use high-voltage measurement systems (electrostatic voltmeter, sphere gap, as well as resistive and capacitive voltage dividers)" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Kunne anvende forståelsen af den fysiske og matematiske baggrund for bølgeimpedans i tabsløse ledninger" />
-          <Txt Lang="en-GB" Txt="Be able to use the understanding of the physical and mathematical background for traveling waves in loss-less transmission lines" />
+          <Txt Lang="da-DK" Txt="Forstå højspændings målesystemer (spændings- og strømtransformer samt Rogowski spole)" />
+          <Txt Lang="en-GB" Txt="Understand high-voltage measurement systems (voltage and current transformers as well as Rogowski coils)" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Forstå problematikkerne vedrørende lynbeskyttelse af bygninger og andre installationer" />
-          <Txt Lang="en-GB" Txt="Understand how lightning protection is made for buildings and other structures" />
+          <Txt Lang="da-DK" Txt="Udføre en eksperimentel øvelse i højspændingslaboratoriet (f.eks. måling af AC højspænding vha. 3-4 forskellige metoder)" />
+          <Txt Lang="en-GB" Txt="Perform an experimental exercise in the high-voltage laboratory (e.g., measurement of AC high voltage using 3–4 different methods)" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Have forståelse for opbygning og design af målesystemer til højspændinger" />
-          <Txt Lang="en-GB" Txt="Understand the construction and design of measurement systems for high voltages" />
+          <Txt Lang="da-DK" Txt="Analysere detaljer af de fysiske udladningsprocesser i gasser (forskellige ioniseringsprocesser, elektron emission fra en katode, Townsends første og anden teori, lavinedannelse, Paschen’s lov, udvikling af streamere)" />
+          <Txt Lang="en-GB" Txt="Analyze details of the physical discharge processes in gases (various ionization processes, electron emission from a cathode, Townsend’s first and second theories, avalanche formation, Paschen’s law, development of streamers)" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Have forståelse for opbygning og design af systemer til generering til højspændinger, herunder både DC-, AC, og lynstødspændinger" />
-          <Txt Lang="en-GB" Txt="Understand the construction and design of systems for generation of high voltages like DC voltages, AC voltages and lightning voltages" />
+          <Txt Lang="da-DK" Txt="Forstå de fysiske udladningsprocesser i faste stoffer (intrinsic gennemslag, termisk gennemslag, dielektriske tab, partielle udladninger)" />
+          <Txt Lang="en-GB" Txt="Understand the physical discharge processes in solid materials (intrinsic breakdown, thermal breakdown, dielectric losses, partial discharges)" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Have gennemført højspændingsforsøg i lab" />
-          <Txt Lang="en-GB" Txt="Have done high voltage exercises in lab" />
+          <Txt Lang="da-DK" Txt="Forstå de fysiske udladningsprocesser i væsker " />
+          <Txt Lang="en-GB" Txt="Understand the physical discharge processes in liquids" />
         </DTU_ObjectiveKeyword>
         <DTU>
           <GroenDyst ParticipationKey="dtu_groendyst_no" />
@@ -137,7 +143,7 @@ Elektrisk Energiteknologi: 4. semester</Remark>
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="PermanentEmployedTeacher" Percentage="100" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:32:02.99" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-26" Time="08:30:54.627" />
         </Record_Info>
       </Course>
     </CourseXml>

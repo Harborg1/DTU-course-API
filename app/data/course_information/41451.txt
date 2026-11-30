@@ -2,10 +2,9 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="41451" Volume="2026/2027" University="dtu" LastUpdated="2025-02-11+01:00">
-        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
-        <Study_Board Study_BoardKey="41" />
+      <Course CourseCode="41451" Volume="2026/2027" University="dtu" LastUpdated="2026-11-26+01:00">
         <Point PointType="ECTS">5</Point>
+        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
         <Title Lang="da-DK" Title="Ventilation og indeklima" />
         <Title Lang="en-GB" Title="Ventilation and Indoor Climate" />
         <Description_Language Lang="da-DK" />
@@ -22,28 +21,36 @@
           <Main_Dep UID="41" University="DTU" Resources="90" KVL_Resources="100" />
           <Ass_Dep UID="12" Resources="10" University="DTU" SortID="0" Show="true" KVL_Resources="0" />
         </Departments>
-        <Course_Responsible PersonKey="54764" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
+        <Study_Board Study_BoardKey="41" />
+        <Course_Responsible PersonKey="5703" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
+          <Description>
+            <GivenName>Toke Rammer</GivenName>
+            <FamilyName>Nielsen</FamilyName>
+            <Email>torni@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="54764" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
           <Description>
             <GivenName>Kevin Michael</GivenName>
             <FamilyName>Smith</FamilyName>
             <Email>kevs@dtu.dk</Email>
           </Description>
         </Course_Responsible>
-        <Course_Responsible PersonKey="2504" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+        <Course_Responsible PersonKey="2504" FUniversity="DTU" SortID="2" DepartmentKey="" Show="true">
           <Description>
             <GivenName>Jørn</GivenName>
             <FamilyName>Toftum</FamilyName>
             <Email>jtof@dtu.dk</Email>
           </Description>
         </Course_Responsible>
-        <Course_Responsible PersonKey="28153" FUniversity="DTU" SortID="2" DepartmentKey="" Show="true">
+        <Course_Responsible PersonKey="28153" FUniversity="DTU" SortID="3" DepartmentKey="" Show="true">
           <Description>
             <GivenName>Jakub</GivenName>
             <FamilyName>Kolarik</FamilyName>
             <Email>jakol@dtu.dk</Email>
           </Description>
         </Course_Responsible>
-        <Course_Responsible PersonKey="15422" FUniversity="DTU" SortID="3" DepartmentKey="" Show="true">
+        <Course_Responsible PersonKey="15422" FUniversity="DTU" SortID="4" DepartmentKey="" Show="true">
           <Description>
             <GivenName>Janne</GivenName>
             <FamilyName>Dragsted</FamilyName>
@@ -133,7 +140,7 @@ Janne Dragsted is responsible for Heat Balance.</Remark>
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="PermanentEmployedTeacher" Percentage="100" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:27:06.573" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-26" Time="13:37:20.2" />
         </Record_Info>
       </Course>
     </CourseXml>

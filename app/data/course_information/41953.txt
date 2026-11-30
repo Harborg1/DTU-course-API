@@ -2,10 +2,9 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="41953" University="dtu" LastUpdated="2025-02-11+01:00" Volume="2026/2027">
-        <Study_Board Study_BoardKey="41" />
-        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_BSC" />
+      <Course CourseCode="41953" University="dtu" LastUpdated="2026-11-24+01:00" Volume="2026/2027">
         <Point PointType="ECTS">5</Point>
+        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_BSC" />
         <Title Lang="da-DK" Title="Bærende konstruktioner 1" />
         <Title Lang="en-GB" Title="Structural engineering 1" />
         <Description_Language Lang="da-DK" />
@@ -21,6 +20,7 @@
         <Departments>
           <Main_Dep UID="41" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
+        <Study_Board Study_BoardKey="41" />
         <Course_Responsible PersonKey="30781" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
           <Description>
             <GivenName>Per</GivenName>
@@ -43,7 +43,7 @@
             <Supp_Txt Lang="en-GB" Txt="There are 3 quizzes (course week 2, 4 and 8) and a final, written exam. The grade for the course relies on an overall assessment of the quizzes and exam" Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
-          <Aid AidKey="ALL_AID_no internet" AidSortID="1" />
+          <Aid AidKey="WITH_AID" AidSortID="1" />
           <Date_Of_Exam SortID="1" Show="true">
             <Schedule ScheduleKey="F2B" />
           </Date_Of_Exam>
@@ -136,7 +136,7 @@ Additionally, the course includes an introduction to stresses, strains, and stre
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="33" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:28:33.253" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="08:37:48.973" />
         </Record_Info>
       </Course>
     </CourseXml>
