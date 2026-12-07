@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="27020" Volume="2026/2027" University="dtu" LastUpdated="2026-08-06+02:00">
+      <Course CourseCode="27020" Volume="2026/2027" University="dtu" LastUpdated="2026-11-24+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_BSC" />
         <Title Lang="da-DK" Title="Bioengineering (Polyteknisk grundlag)" />
@@ -23,11 +23,12 @@
         </Class_Schedule>
         <Departments>
           <Main_Dep UID="27" University="DTU" Resources="40" KVL_Resources="100" />
-          <Ass_Dep UID="28" Resources="18" University="DTU" SortID="0" Show="true" KVL_Resources="0" />
-          <Ass_Dep UID="34" Resources="18" University="DTU" SortID="1" Show="true" KVL_Resources="0" />
-          <Ass_Dep UID="41" Resources="14" University="DTU" SortID="2" Show="true" KVL_Resources="0" />
-          <Ass_Dep UID="47" Resources="5" University="DTU" SortID="3" Show="true" KVL_Resources="0" />
-          <Ass_Dep UID="59" Resources="5" University="DTU" SortID="4" Show="true" KVL_Resources="0" />
+          <Ass_Dep UID="1" Resources="9" University="DTU" SortID="0" Show="true" KVL_Resources="0" />
+          <Ass_Dep UID="28" Resources="18" University="DTU" SortID="1" Show="true" KVL_Resources="0" />
+          <Ass_Dep UID="34" Resources="9" University="DTU" SortID="2" Show="true" KVL_Resources="0" />
+          <Ass_Dep UID="41" Resources="14" University="DTU" SortID="3" Show="true" KVL_Resources="0" />
+          <Ass_Dep UID="47" Resources="5" University="DTU" SortID="4" Show="true" KVL_Resources="0" />
+          <Ass_Dep UID="59" Resources="5" University="DTU" SortID="5" Show="true" KVL_Resources="0" />
         </Departments>
         <Study_Board Study_BoardKey="27" />
         <Course_Responsible PersonKey="142337" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
@@ -41,8 +42,8 @@
           <Evaluation EvaluationKey="GLOB_INTERN" />
           <Assessment>
             <Pre_Def_List AssessmentKey="Written_And_Oral_Examination" Show="true" />
-            <Supp_Txt Lang="da-DK" Txt="Der afholdes en skriftlig eksamen (multiple choice på egen computer, 2 timer), der dækker indholdet af de første 6 uger (Blok I), som tæller 60% af den endelige karakter. &#xD;&#xA;I løbet af Blok I og II (uger 1-10) vil der være obligatoriske opgaver, som ikke er bedømt, men som skal gennemføres for at kunne gå til eksamen. &#xD;&#xA;Det afsluttende projekt vil være gruppearbejde og evalueret i en posterpræsentation og tæller 40% af den endelige karakter." Show="true" />
-            <Supp_Txt Lang="en-GB" Txt="There will be a written exam (multiple choice on own computer, 2 hours) covering the content of the first 6 weeks (Block I) of the course, which will count for 60% of the final grade. &#xD;&#xA;During Blocks I and II (weeks 1-10) there will be mandatory assignments that are not graded, but that MUST be completed in order to be able to attend the exam. &#xD;&#xA;The final project will be group work and evaluated in a poster presentation and counts 40% of the final grade." Show="true" />
+            <Supp_Txt Lang="da-DK" Txt="Der afholdes en skriftlig eksamen (multiple choice på egen computer, 2 timer), der dækker indholdet af de første 6 uger (Blok I), som tæller 60% af den endelige karakter. &#xD;&#xA;I løbet af Blok I og II (uge 1-10) er der obligatoriske opgaver, som ikke bedømmes, men som skal gennemføres for at deltage i eksamen. &#xD;&#xA;Det afsluttende projekt er gruppearbejde der bedømmes ved en posterpræsentation og tæller 40% af den endelige karakter." Show="true" />
+            <Supp_Txt Lang="en-GB" Txt="There will be a written exam (multiple choice on own computer, 2 hours) covering the content of the first 6 weeks (Block I) of the course, which will count for 60% of the final grade. &#xD;&#xA;During Blocks I and II (weeks 1-10) there will be mandatory assignments that are not graded, but must be completed in order to attend the exam. &#xD;&#xA;The final project will be group work that is evaluated in a poster presentation, counting 40% of the final grade." Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
           <Aid AidKey="ALL_AID_no internet" AidSortID="1">
@@ -64,22 +65,21 @@
           <Contents>Dette kursus introducerer grundlæggende principper inden for biologi og bioteknologi, der relaterer sig til en bred vifte af discipliner. Kurset introducerer det kemiske grundlag for liv og dets relation til biokemi og enzymer. DNA introduceres som livets universelle informationsbærende molekyle, og de studerende introduceres til, hvordan biologi omdanner sekvensinformation gennem processerne replikation, transkription og translation til kemisk funktionalitet.
 
 Kursusindholdet vil bestå af forelæsninger, diskussioner, øvelser og gruppearbejde. Indholdet vil være struktureret i tre blokke:
-- Blok I introducerer de grundlæggende principper og anvendelser inden for molekylærbiologi, evolutionsfænomenet, nogle grundlæggende begreber om økologi og den vigtige rolle, som store datasæt spiller i moderne biologi (uge 1-6).
-- I blok II (uge 7-10) vil deltagerne kunne vælge mellem fire spor, der har forskelligt fokus og er organiseret af forskellige afdelinger. De brede fokusområder for de fire spor er biosensing (spor BED), biomimetik og biomaterialer (spor MIM), miljømæssig bioengineering (spor ENV) og simuleringer og kontrol af biologiske systemer (spor SIM).
-
-- Blok III vil bestå af et gruppeprojekt, der inkorporerer temaer fra Blok 1 og 2. Projektet vil blive udført i tværfaglige grupper på 6 studerende og evalueret ved en posterpræsentation på kursets to afsluttende moduler (kl. 12-18).</Contents>
+- Blok I introducerer de grundlæggende principper og anvendelser inden for molekylærbiologi, evolutionsfænomenet, nogle grundlæggende begreber om økologi og den vigtige rolle, som store datasæt spiller i moderne biologi (uge 1-6). Undervejs vil der blive draget mange paralleller til moderne ingeniørvidenskab, såsom brugen af ​​DNA til datalagring, energieffektiviteten ved biologisk databehandling, proteiner som bæredygtige biomaterialer, DNA-origami som platform for nanoskala-konstruktion nedefra og op (bottom-up) osv.
+- I blok II (uge 7-10) vil deltagerne kunne vælge mellem fire spor, der har forskelligt fokus og er organiseret af forskellige institutter. De brede fokusområder for de fire spor er biosensing (spor BED), biomimetik og biomaterialer (spor MIM), miljømæssig bioengineering (spor ENV) og neurorobotik (spor NEURO).
+- Blok III vil bestå af et gruppeprojekt, der inddrager temaer fra blok 1 og 2. Projektet udføres i tværfaglige grupper på 6 studerende og evalueres ved en posterpræsentation på kursets sidste modul.</Contents>
           <Teaching_And_Learning_Methods>Forelæsninger, øvelser, gruppearbejde og projektarbejde</Teaching_And_Learning_Methods>
-          <Course_Literature>Kursuskompendium og anden relevant litteratur (f.eks. forskningsartikler) vil blive gjort tilgængelig.</Course_Literature>
+          <Course_Literature>Kursuskompendium og anden relevant litteratur (f.eks. forskningsartikler) vil blive gjort tilgængelig digitalt.</Course_Literature>
           <Course_Objectives>De senere års teknologiske gennembrud har lagt fundamentet for en æra, hvor biologiske systemer kan anvendes til at løse en lang række samfundsrelaterede udfordringer, og bidrage til bæredygtige løsninger inden for sundhed-, fødevare-, miljø- og energisektorerne. Dette kursus har til formål at give alle bachelorstuderende en introduktion til de biologiske principper og de vigtigste grundlæggende teknologier, som skaber grundlaget for tværgående, biologiske applikationer indenfor de ingeniørvidenskabelige områder.</Course_Objectives>
         </Txt>
         <Txt Lang="en-GB">
           <Contents>This course will introduce fundamental principles of biology and biotechnology that relate to a wide variety of disciplines. The course will introduce the chemical basis for life and its relation to biochemistry and enzymes. DNA is introduced as the universal information-carrying molecule of life, and the students' are introduced to how biology converts sequence information through the processes of replication, transcription and translation into chemical functionality. 
 Course content will consist of lectures, discussions, exercises and group work. Content will be structured in three blocks: 
-- Block I will introduce the fundamental principles and applications of molecular biology, the phenomenon of evolution, some basic notions of ecology and the important role that large data sets play in modern biology (weeks 1-6). 
-- In block II (weeks 7-10), participants will be able to choose between four tracks, that have different focus and that are organised by different departments. The broad focus areas of the four tracks are biosensing (track BED), biomimetics and biomaterials (track MIM), environmental bioengineering (track ENV), and simulations and control of biological systems (track SIM).
-- Block III will consist of a group project incorporating themes from Blocks 1 and 2. The project will be carried out in interdisciplinary groups of 6 students and evaluated at a poster presentation session on the two final modules of the course (12-18h).</Contents>
+- Block I will introduce the fundamental principles and applications of molecular biology, the phenomenon of evolution, some basic notions of ecology and the important role that large data sets play in modern biology (weeks 1-6). Along the way, many connections to modern engineering will be drawn, such as the use of DNA for data storage, the energy efficiency of biological computing, proteins as sustainable biomaterials, DNA origami as a platform for nanoscale bottom up engineering etc.
+- In block II (weeks 7-10), participants will be able to choose between four tracks, that have different focus and that are organized by different departments. The broad focus areas of the four tracks are biosensing (track BED), biomimetics and biomaterials (track MIM), environmental bioengineering (track ENV), and neurorobotics (track NEURO).
+- Block III will consist of a group project incorporating themes from Blocks 1 and 2. The project will be carried out in interdisciplinary groups of 6 students and evaluated at a poster presentation session on the final module of the course.</Contents>
           <Teaching_And_Learning_Methods>Lectures, exercises, group work, and project work</Teaching_And_Learning_Methods>
-          <Course_Literature>Course compendium and other relevant literature (e.g. research articles) will be made accessible.</Course_Literature>
+          <Course_Literature>Course compendium and other relevant literature (e.g. research articles) will be made accessible digitally.</Course_Literature>
           <Course_Objectives>The recent technological advances have created the foundation for engineering biological systems in order to address a wide variety of societal challenges and provide sustainable solutions for the health, food, environment and energy sectors. This course is intended to provide all BSc students with an introduction to biological principles and an understanding of the key fundamental technologies underlying cross-disciplinary applications of biology across engineering areas.</Course_Objectives>
         </Txt>
         <Qualified_Prerequisites>
@@ -104,8 +104,8 @@ Course content will consist of lectures, discussions, exercises and group work. 
           <Txt Lang="en-GB" Txt="Describe evolution on the basis of the central dogma and knowledge on cellular reproduction" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Forklare hovedprincipperne for økologi og biologiske samfund med særlig vægt på bakteriesamfund. " />
-          <Txt Lang="en-GB" Txt="Explain the main principles of ecology and biological communities with specific emphasis on bacterial communities." />
+          <Txt Lang="da-DK" Txt="Forklare hovedprincipper inden for økologi og biologiske samfund, med særligt fokus på bakteriesamfund og deres betydning i en ingeniørmæssig sammenhæng." />
+          <Txt Lang="en-GB" Txt="Explain the main principles of ecology and biological communities with specific emphasis on bacterial communities and their impact in an engineering context." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
           <Txt Lang="da-DK" Txt="Beskrive den specifikke rolle for data og datavidenskab inden for biologi og bioteknologi. " />
@@ -143,7 +143,7 @@ Course content will consist of lectures, discussions, exercises and group work. 
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="20" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-08-06" Time="09:10:52.343" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="08:22:41.51" />
         </Record_Info>
       </Course>
     </CourseXml>

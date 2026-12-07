@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="62696" Volume="2026/2027" University="dtu" LastUpdated="2026-04-03+02:00">
+      <Course CourseCode="62696" Volume="2026/2027" University="dtu" LastUpdated="2026-11-26+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
         <Title Lang="da-DK" Title="Produktudvikling" />
@@ -21,12 +21,18 @@
           <Main_Dep UID="IHK" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
         <Study_Board Study_BoardKey="dtu diplom" />
-        <External_Course_Responsible Email="jr@jacobrudbeck.dk" Name="Jacob Rudbeck" IsContact="false" SortID="1" />
         <Course_Responsible PersonKey="36701" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
           <Description>
             <GivenName>Christian Kim</GivenName>
             <FamilyName>Christiansen</FamilyName>
             <Email>chkch@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="78854" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+          <Description>
+            <GivenName>Mads Peter</GivenName>
+            <FamilyName>Schreiber</FamilyName>
+            <Email>mpsc@dtu.dk</Email>
           </Description>
         </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
@@ -130,7 +136,7 @@ Maskinteknik: 3. semester</Remark>
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="25" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:31:59.97" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-26" Time="09:32:34.243" />
         </Record_Info>
       </Course>
     </CourseXml>

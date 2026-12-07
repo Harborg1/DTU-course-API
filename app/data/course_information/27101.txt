@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" CourseCode="27101" University="dtu" LastUpdated="2026-04-30+02:00" Volume="2026/2027">
+      <Course xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" CourseCode="27101" University="dtu" LastUpdated="2026-11-24+01:00" Volume="2026/2027">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
         <Title Lang="da-DK" Title="Assayteknologi" />
@@ -10,7 +10,6 @@
         <Description_Language Lang="da-DK" />
         <Description_Language Lang="en-GB" />
         <Teaching_Language LangCode="en-GB" />
-        <Open_University TaughtUnderOpenUniversity="true" />
         <Course_Duration>
           <Exact>P2M</Exact>
         </Course_Duration>
@@ -22,34 +21,41 @@
           <Main_Dep UID="27" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
         <Study_Board Study_BoardKey="27" />
-        <Course_Responsible PersonKey="60161" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
-          <Description>
-            <GivenName>Anna Hammerich</GivenName>
-            <FamilyName>Thysen</FamilyName>
-            <Email>anhat@dtu.dk</Email>
-          </Description>
-        </Course_Responsible>
-        <Course_Responsible PersonKey="39264" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+        <Course_Responsible PersonKey="39264" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Show="true">
           <Description>
             <GivenName>Kerstin</GivenName>
             <FamilyName>Skovgaard</FamilyName>
             <Email>kesk@dtu.dk</Email>
           </Description>
         </Course_Responsible>
+        <Course_Responsible PersonKey="206506" FUniversity="DTU" SortID="1" DepartmentKey="" Contact="true" Show="true">
+          <Description>
+            <GivenName>Josefine Kofoed</GivenName>
+            <FamilyName>Corneliussen</FamilyName>
+            <Email>joskoe@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="202299" FUniversity="DTU" SortID="2" DepartmentKey="" Show="true">
+          <Description>
+            <GivenName>Chiara</GivenName>
+            <FamilyName>Francavilla</FamilyName>
+            <Email>chiafra@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
           <Evaluation EvaluationKey="GLOB_INTERN" />
           <Assessment>
-            <Pre_Def_List AssessmentKey="Eval_Of_Experiments_And_Reports" Show="true" />
-            <Supp_Txt Lang="da-DK" Txt="Evalueringsformen består af bedømmelse af øvelser, fremlæggelse af resultater samt en multiple-choice eksamen." Show="true" />
-            <Supp_Txt Lang="en-GB" Txt="The evaluation consists of an assessment of the exercises, a presentation of results, and a multiple-choice exam." Show="true" />
+            <Pre_Def_List AssessmentKey="Oral_Exam" Show="true" />
+            <Supp_Txt Lang="da-DK" Txt="Evalueringsformen er en mundtlig eksamen, der består af en gruppefremlæggelse efterfulgt af spørgsmål til kursets pensum." Show="true" />
+            <Supp_Txt Lang="en-GB" Txt="The assessment is an oral examination consisting of a group presentation followed by questions covering the course curriculum." Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_BESTAEET" />
-          <Aid AidKey="ALL_AID_no internet" AidSortID="1" />
+          <Aid AidKey="ALL_AID_with internet" AidSortID="1" />
           <Date_Of_Exam SortID="1" Show="true">
             <Schedule ScheduleKey="3-uger" />
           </Date_Of_Exam>
-          <Duration Lang="da-DK" Txt="1 time og 20 min" />
-          <Duration Lang="en-GB" Txt="1 hour and 20 min" />
+          <Duration Lang="da-DK" Txt="40 min" />
+          <Duration Lang="en-GB" Txt="40 min" />
         </Examination>
         <Sign_Up>
           <Place>
@@ -118,10 +124,6 @@
         </Mandatory_Prerequisites>
         <DTU>
           <GroenDyst ParticipationKey="dtu_groendyst_contact" />
-          <OpenUniversity>
-            <SubTitle>Assays til farmaprocessen</SubTitle>
-            <AreaOfExpertise AreaOfExpertiseKey="5" />
-          </OpenUniversity>
         </DTU>
         <PreviousCourse CourseCode="24101" />
         <HoursDistribuition>
@@ -137,7 +139,7 @@
         </TeacherTypesDistribuition>
         <Restrictions Max="75" Min="" />
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:22:30.05" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="08:33:34.853" />
         </Record_Info>
       </Course>
     </CourseXml>

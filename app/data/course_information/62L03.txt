@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="62L03" Volume="2026/2027" University="dtu" LastUpdated="2026-04-24+02:00">
+      <Course CourseCode="62L03" Volume="2026/2027" University="dtu" LastUpdated="2026-11-27+01:00">
         <Point PointType="ECTS">10</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_PARTTIME_DIPLOM" />
         <Title Lang="da-DK" Title="Organisation, udvikling og samskabelse" />
@@ -15,8 +15,8 @@
         </Course_Duration>
         <Location Key="Campus_Ballerup" />
         <Class_Schedule SortID="1">
-          <Schedule_Txt Lang="da-DK" Txt="14 undervisningsgange fordelt med 1 gang om ugen i tidsrummet kl. 17.00 til kl. 20.30 &#xD;&#xA;Opstart: Se hjemmeside." />
-          <Schedule_Txt Lang="en-GB" Txt="14 lessons, once a week from 5 pm - 8:30 pm. Start: Look at home page." />
+          <Schedule_Txt Lang="da-DK" Txt="Opstart: Se hjemmeside." />
+          <Schedule_Txt Lang="en-GB" Txt="Start: Look at home page." />
           <Schedule ScheduleKey="OutsideSchedule" SortID="0" />
         </Class_Schedule>
         <Departments>
@@ -30,7 +30,14 @@
             <Email>sham@dtu.dk</Email>
           </Description>
         </Course_Responsible>
-        <Course_Responsible PersonKey="5852" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+        <Course_Responsible PersonKey="84797" FUniversity="DTU" SortID="1" DepartmentKey="" Contact="true" Show="true">
+          <Description>
+            <GivenName>Nanna</GivenName>
+            <FamilyName>Meilbak</FamilyName>
+            <Email>nmei@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="5852" FUniversity="DTU" SortID="2" DepartmentKey="" Show="true">
           <Description>
             <GivenName>Kasper</GivenName>
             <FamilyName>Edwards</FamilyName>
@@ -129,7 +136,7 @@ Strategy and Leadership Development</Remark>
           <HourDistribuition HourDistribuitionKey="Teaching" Hours="104" />
         </HoursDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="54673" PersonUniversity="dtu" Date="2026-04-28" Time="14:23:52.4" />
+          <Action Action="Accepted" PersonKey="54673" PersonUniversity="dtu" Date="2026-11-27" Time="13:27:50.143" />
         </Record_Info>
       </Course>
     </CourseXml>
