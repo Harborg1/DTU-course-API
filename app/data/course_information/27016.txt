@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="27016" Volume="2026/2027" University="dtu" LastUpdated="2026-05-01+02:00">
+      <Course CourseCode="27016" Volume="2026/2027" University="dtu" LastUpdated="2026-11-24+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_BSC" />
         <Title Lang="da-DK" Title="Design-build 1: Instrumenter til måling af cellevækst" />
@@ -31,21 +31,16 @@
           </Description>
         </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
-          <Evaluation EvaluationKey="GLOB_INTERN" />
+          <Evaluation EvaluationKey="GLOB_EXTERN" />
           <Assessment>
             <Pre_Def_List AssessmentKey="Written_Exam_And_Exercises" Show="true" />
-            <Supp_Txt Lang="da-DK" Txt="Karakteren gives på baggrund af en helhedsvurdering af multiple choice-eksamen, øvelser i klassen samt individuelle og gruppeopgaver.&#xD;&#xA;Aktiv deltagelse i gruppearbejde i den 3-ugers periode er påkrævet for at deltage i eksamen." Show="true" />
-            <Supp_Txt Lang="en-GB" Txt="The grade is based on an overall assessment of a multiple-choice exam, in-class exercises, as well as individual and group assignments.&#xD;&#xA;Active participation in group work during the 3-week period is required for attending the exam." Show="true" />
+            <Supp_Txt Lang="da-DK" Txt="Karakteren gives på baggrund af en helhedsvurdering af multiple choice-eksamen, øvelser i klassen samt individuelle og gruppeopgaver.&#xD;&#xA;Aktiv deltagelse i gruppearbejde og indsendelse af de individuelle opgaver i 3-ugers perioden er påkrævet for at deltage i eksamen." Show="true" />
+            <Supp_Txt Lang="en-GB" Txt="The grade is based on an overall assessment of a multiple-choice exam, in-class exercises, as well as individual and group assignments.&#xD;&#xA;Active participation in group work and submission of the individual assignments during the 3-week period are required for attending the exam." Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_BESTAEET" />
-          <Aid AidKey="ALL_AID_with internet" AidSortID="1">
-            <Aid_Txt Lang="en-GB" Txt="The multiple-choice exam is given on DTU Learn." />
-            <Aid_Txt Lang="da-DK" Txt="Multiple choice-eksamenen afholdes på DTU Learn." />
-          </Aid>
+          <Aid AidKey="ALL_AID_with internet" AidSortID="1" />
           <Date_Of_Exam SortID="1" Show="true">
-            <Date_of_Exam_Txt Lang="en-GB" Txt="The multiple-choice exam is given on the last Wednesday of the 3-week course period in January." />
-            <Date_of_Exam_Txt Lang="da-DK" Txt="Multiple-choice-eksamen afholdes sidste onsdag i 3-ugersperioden i januar." />
-            <Schedule ScheduleKey="DTU_Report" />
+            <Schedule ScheduleKey="3-uger" />
           </Date_Of_Exam>
           <DurationKey Key="1H" />
         </Examination>
@@ -58,15 +53,13 @@
         </Sign_Up>
         <Txt Lang="da-DK">
           <Contents>Dette kursus introducerer koncepter for ingeniørprocessen og anvender nogle af principperne i en problembaseret sammenhæng. Problemet, der forelægges af underviserne, vedrører design og opbygning af en anordning til måling af væksten af enkeltcelleorganismer i batchkulturer. Hvert hold skal udvikle en projektplan for de forskellige aspekter af instrumentet, identificere underopgaver og lave en tidsplan. Enheden vil blive designet og implementeret med det formål at måle og registrere udviklingen af celletætheden i flydende kultur over tid. Måleapparatet måler lysabsorption/spredning som en indikation af cellekoncentration. Enheden vil blive analyseret for dens ydelse med hensyn til nøjagtighed, præcision og linearitet. Derudover vil enheden blive forbundet til en mikrocontroller for online dataindsamling. En batch-dyrkning af bagergær (Saccharomyces cerevisiae) vil blive udført, og cellekoncentrationen vil blive målt online. Data indsamlet fra celler, der vokser i eksponentiel fase, vil blive analyseret af et softwarescript, implementeret af teamet i Python eller ved hjælp af en matematisk softwarepakke efter eget valg. En videopræsentation vil blive brugt til at kommunikere resultaterne af design-build-projektet, enhedens ydeevne og resultater af vækstforsøgene.</Contents>
-          <Teaching_And_Learning_Methods>3-ugers kursus (Januar)
-Problem-baserede gruppeprojekter</Teaching_And_Learning_Methods>
+          <Teaching_And_Learning_Methods>Problem-baserede gruppeprojekter, gruppeopgaver, individuelle opgaver</Teaching_And_Learning_Methods>
           <Course_Objectives>At være udfordret i et problembaseret ingeniørprojekt og løse et problem med teamwork. Blive fortrolig med den tekniske proces med fokus på design og opbygningsfaser. Være motiveret til at tænke på engineering-processen i forbindelse med samarbejdet i en projektgruppe.</Course_Objectives>
           <DTU_Remark>Kurset kan kun tages af studerende på bacheloruddannelsen i General Engineering. Kursusarbejde kræver aktiv deltagelse i grupper på 3-5. Gruppearbejde starter på dag 1.</DTU_Remark>
         </Txt>
         <Txt Lang="en-GB">
           <Contents>This course will introduce concepts of the engineering process and apply some of the principles in a problem-based setting. The problem, presented by the instructors, relates to designing and building a device for measuring the growth of single-cell organisms in batch cultivations. Teams will develop a project plan for the different aspects of the build, identifying the sub-tasks and time plan. The device will be designed and implemented for the purpose of measuring and recording cell density in liquid culture over time. The measurement device measures light absorption/scattering as an indication of cell concentration. The device will be analyzed for its performance with respect to accuracy, precision and range of linear detection. In addition, the device will be connected to a microcontroller for online data acquisition. A batch cultivation of baker’s yeast (Saccharomyces cerevisiae) will be performed and the cell concentration will be measured either online. Data collected from cells growing in exponential phase will be analyzed by a software script, implemented by the team in Python or using a mathematical software package of choice. A video presentation will be used to communicate the results of the design-build project, performance of the device, and results of the growth experiments.</Contents>
-          <Teaching_And_Learning_Methods>3-Week course (January)
-Problem-based group projects</Teaching_And_Learning_Methods>
+          <Teaching_And_Learning_Methods>Problem-based group projects, group assignments, individual assignments</Teaching_And_Learning_Methods>
           <Course_Objectives>To be immersed in a problem-based engineering project and solve a problem through teamwork. Become familiar with the engineering process with a focus on the Design and Build (Implementation) phases. Be motivated to think about the engineering process in the context of cooperation in a project team.</Course_Objectives>
           <DTU_Remark>This course is only available to students enrolled on the bachelor study programme in General Engineering. Course work requires active participation in groups of 3-5. Group work starts on day 1.</DTU_Remark>
         </Txt>
@@ -127,7 +120,7 @@ Problem-based group projects</Teaching_And_Learning_Methods>
         </TeacherTypesDistribuition>
         <Restrictions Max="" Min="10" />
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:22:18.48" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="09:49:12.627" />
         </Record_Info>
       </Course>
     </CourseXml>

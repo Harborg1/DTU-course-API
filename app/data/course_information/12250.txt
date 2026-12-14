@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="12250" Volume="2026/2027" University="dtu" LastUpdated="2026-04-15+02:00">
+      <Course CourseCode="12250" Volume="2026/2027" University="dtu" LastUpdated="2026-12-02+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
         <Title Lang="da-DK" Title="Next Generation [] Action - Bæredygtig af design" />
@@ -18,7 +18,10 @@
           <LocationTxt Lang="en-GB" Txt="Campus Lyngby and online, the conference part will be held in Copenhagen in the fall period" />
         </Location>
         <Class_Schedule SortID="1">
-          <Schedule ScheduleKey="OutsideSchedule" SortID="0" />
+          <Schedule_Txt Lang="da-DK" Txt="Kurset finder sted i 3-ugers perioden i juni, men inkluderer også 3 obligatoriske 'aktionsdage' i efteråret som en del af programmet under en international kongres, som kan variere fra år til år. Derfor kan tidspunktet for 'aktionsdagene' i efteråret ændre sig årligt" />
+          <Schedule_Txt Lang="en-GB" Txt="The course takes place during the 3-weeks period in June and also includes 3 mandatory ‘action-days’ in the Fall period as part of the programme during an international congress, which is subject to change every year. Therefore, the course timing of the ‘action-days’ in the Fall period may be subject to changes on an annual basis." />
+          <Schedule ScheduleKey="June" SortID="0" />
+          <Schedule ScheduleKey="E" SortID="0" />
         </Class_Schedule>
         <Departments>
           <Main_Dep UID="12" University="DTU" Resources="100" KVL_Resources="100" />
@@ -184,7 +187,7 @@ You can apply to become a participant at a pre-registration website (see below)<
         </TeacherTypesDistribuition>
         <Restrictions Max="30" Min="15" />
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:18:10.423" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-12-02" Time="10:49:59.703" />
         </Record_Info>
       </Course>
     </CourseXml>

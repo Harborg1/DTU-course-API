@@ -2,10 +2,9 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="41813" Volume="2026/2027" University="dtu" LastUpdated="2024-11-19+01:00">
-        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
-        <Study_Board Study_BoardKey="41" />
+      <Course CourseCode="41813" Volume="2026/2027" University="dtu" LastUpdated="2026-11-20+01:00">
         <Point PointType="ECTS">5</Point>
+        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
         <Title Lang="da-DK" Title="Finite Element Metoder for lyd og svingninger" />
         <Title Lang="en-GB" Title="Finite Element Methods for sound and vibrations" />
         <Description_Language Lang="da-DK" />
@@ -22,6 +21,7 @@
         <Departments>
           <Main_Dep UID="41" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
+        <Study_Board Study_BoardKey="41" />
         <Course_Responsible PersonKey="18078" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
           <Description>
             <GivenName>Niels</GivenName>
@@ -39,14 +39,14 @@
         <Examination ExaminationSortID="0" Show="true">
           <Evaluation EvaluationKey="GLOB_INTERN" />
           <Assessment>
-            <Pre_Def_List AssessmentKey="Eval_Of_Exercises" Show="true" />
-            <Supp_Txt Lang="da-DK" Txt="Bedømmelse af 2 individualiserede grupperapporter. Baseret på en helhedsvurdering." Show="true" />
-            <Supp_Txt Lang="en-GB" Txt="Evaluation of 2 individualized group reports. Based on an overall assessment." Show="true" />
+            <Pre_Def_List AssessmentKey="Written_Exam" Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
+          <Aid AidKey="WITH_AID" AidSortID="1" />
           <Date_Of_Exam SortID="1" Show="true">
-            <Schedule ScheduleKey="DTU_Report" />
+            <Schedule ScheduleKey="F5A" />
           </Date_Of_Exam>
+          <DurationKey Key="4H" />
         </Examination>
         <Sign_Up>
           <Place>
@@ -127,7 +127,7 @@ Lectures and computer exercises serve basis for two reports.</Contents>
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="PermanentEmployedTeacher" Percentage="100" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:28:01.89" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-24" Time="12:50:04.777" />
         </Record_Info>
       </Course>
     </CourseXml>

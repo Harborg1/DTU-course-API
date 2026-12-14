@@ -2,10 +2,9 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="62428" Volume="2026/2027" University="dtu" LastUpdated="2025-04-29+02:00">
-        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
-        <Study_Board Study_BoardKey="dtu diplom" />
+      <Course CourseCode="62428" Volume="2026/2027" University="dtu" LastUpdated="2026-11-30+01:00">
         <Point PointType="ECTS">5</Point>
+        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
         <Title Lang="da-DK" Title="Sikker implementation af systemer" />
         <Title Lang="en-GB" Title="Secure implementation of systems" />
         <Description_Language Lang="da-DK" />
@@ -17,13 +16,15 @@
         </Course_Duration>
         <Location Key="Campus_Ballerup" />
         <Class_Schedule SortID="1">
-          <Schedule_Txt Lang="da-DK" Txt="Undervisning Torsdage 17.00-20.30 (kursusperiode: 6 uger)&#xD;&#xA;Efterår: 1. undervisningsgang meddeles senere" />
-          <Schedule_Txt Lang="en-GB" Txt="Lectures Thursdays 17.00-20.30  (course period: 6 weeks)&#xD;&#xA;Fall:" />
+          <Schedule_Txt Lang="da-DK" Txt="Undervisning Torsdage 17.00-20.30 (kursusperiode: 6 uger)&#xD;&#xA;Forår og Efterår: 1. undervisningsgang meddeles senere" />
+          <Schedule_Txt Lang="en-GB" Txt="Lectures Thursdays 17.00-20.30  (course period: 6 weeks)&#xD;&#xA;Spring and Fall: Start will be announced later" />
           <Schedule ScheduleKey="E" SortID="0" />
+          <Schedule ScheduleKey="F" SortID="0" />
         </Class_Schedule>
         <Departments>
           <Main_Dep UID="IHK" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
+        <Study_Board Study_BoardKey="dtu diplom" />
         <Course_Responsible PersonKey="78757" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Show="true">
           <Description>
             <GivenName>Henrik</GivenName>
@@ -122,7 +123,7 @@ Valgfag: IT og Økonomi</Remark>
         </TeacherTypesDistribuition>
         <Restrictions Max="80" Min="10" />
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:31:32.423" />
+          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-12-01" Time="08:02:14.283" />
         </Record_Info>
       </Course>
     </CourseXml>

@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="62677" Volume="2026/2027" University="dtu" LastUpdated="2026-04-03+02:00">
+      <Course CourseCode="62677" Volume="2026/2027" University="dtu" LastUpdated="2026-11-26+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_DIPLOM" />
         <Title Lang="da-DK" Title="Anvendt reguleringsteknik" />
@@ -24,18 +24,18 @@
           <Main_Dep UID="IHK" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
         <Study_Board Study_BoardKey="dtu diplom" />
-        <Course_Responsible PersonKey="36701" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Show="true">
-          <Description>
-            <GivenName>Christian Kim</GivenName>
-            <FamilyName>Christiansen</FamilyName>
-            <Email>chkch@dtu.dk</Email>
-          </Description>
-        </Course_Responsible>
-        <Course_Responsible PersonKey="209706" FUniversity="DTU" SortID="1" DepartmentKey="" Contact="true" Show="true">
+        <Course_Responsible PersonKey="209706" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
           <Description>
             <GivenName>Karam</GivenName>
             <FamilyName>Eliker</FamilyName>
             <Email>kaeli@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="75649" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+          <Description>
+            <GivenName>Jonas</GivenName>
+            <FamilyName>Sundberg</FamilyName>
+            <Email>jonsun@dtu.dk</Email>
           </Description>
         </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
@@ -47,11 +47,12 @@
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
           <Aid AidKey="ALL_AID_no internet" AidSortID="1">
-            <Aid_Txt Lang="en-GB" Txt="Labtop and Matlab/Simulink." />
+            <Aid_Txt Lang="en-GB" Txt="Laptop and Matlab/Simulink." />
             <Aid_Txt Lang="da-DK" Txt="Computer og Matlab/Simulink." />
           </Aid>
           <Date_Of_Exam SortID="1" Show="true">
             <Schedule ScheduleKey="E2A" />
+            <Schedule ScheduleKey="F2A" />
           </Date_Of_Exam>
           <DurationKey Key="3H" />
         </Examination>
@@ -152,7 +153,7 @@ Students are required to purchase an Arduino board, such as Arduino UNO.</Remark
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="20" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:31:57.633" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-26" Time="08:33:15.33" />
         </Record_Info>
       </Course>
     </CourseXml>

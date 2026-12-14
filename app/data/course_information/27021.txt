@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="27021" Volume="2026/2027" University="dtu" LastUpdated="2026-05-01+02:00">
+      <Course CourseCode="27021" Volume="2026/2027" University="dtu" LastUpdated="2026-11-24+01:00">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_BSC" />
         <Title Lang="da-DK" Title="Bioengineering - online (Polyteknisk grundlag)" />
@@ -38,13 +38,13 @@
           <Evaluation EvaluationKey="GLOB_INTERN" />
           <Assessment>
             <Pre_Def_List AssessmentKey="Oral_Exam_And_Exercises" Show="true" />
-            <Supp_Txt Lang="da-DK" Txt="Der vil være obligatoriske opgaver i Blok 1 (de første 6 uger af kurset) og 2 (uge 7-10 af kurset), som skal gennemføres og bestås for at kunne deltage i den afsluttende mundtlige eksamen. Nogle af disse opgaver vil være eksamenslignende, dvs. de skal gennemføres inden for et fast tidsrum i løbet af et kursusmodul.&#xD;&#xA;Den afsluttende eksamen vil være en bedømt gruppeposterpræsentation, hvor projektarbejdet præsenteres i form af en poster, hvor hvert gruppemedlem vil blive stillet spørgsmål. Den endelige karakter for kurset vil være karakteren for den mundtlige posterpræsentation. &#xD;&#xA;Online eksamen er ikke mulig!" Show="true" />
-            <Supp_Txt Lang="en-GB" Txt="There will be mandatory assignments during Blocks 1 (first 6 weeks of course) and 2 (weeks 7-10 of course) that will need to be completed and passed in order to be able to attend the final oral exam. Some of these assignments will be exam-like, i.e. they will need to be completed during a fixed time slot during a course module.&#xD;&#xA;The final exam will be a graded group poster presentation, where project work will be presented in the form of a poster where every group member will be asked questions. The final grade of the course will be the grade of that oral poster presentation. &#xD;&#xA;Note: Online exam not possible!" Show="true" />
+            <Supp_Txt Lang="da-DK" Txt="Der afholdes en skriftlig eksamen (multiple choice på egen computer, 2 timer), der dækker indholdet fra kursets første 6 uger (blok I), og som tæller 60 % af den endelige karakter. &#xD;&#xA;I løbet af blok I og II (uge 1-10) er der obligatoriske opgaver, som ikke bedømmes, men som skal gennemføres for at kunne deltage i eksamen. &#xD;&#xA;Det afsluttende projekt er gruppearbejde, der bedømmes ved en posterpræsentation, og som tæller 40 % af den endelige karakter.&#xD;&#xA;Bemærk: Posterpræsentationen kan foregå online, men den skriftlige eksamen kan ikke afholdes online!" Show="true" />
+            <Supp_Txt Lang="en-GB" Txt="There will be a written exam (multiple choice on own computer, 2 hours) covering the content of the first 6 weeks (Block I) of the course, which will count for 60% of the final grade. &#xD;&#xA;During Blocks I and II (weeks 1-10) there will be mandatory assignments that are not graded, but must be completed in order to attend the exam. &#xD;&#xA;The final project will be group work that is evaluated in a poster presentation, counting 40% of the final grade.&#xD;&#xA;Note: The poster session can be online, but the written exam is not possible online!" Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
           <Aid AidKey="WITH_AID" AidSortID="1">
-            <Aid_Txt Lang="en-GB" Txt="At the oral exam, no aids except own notes are allowed." />
-            <Aid_Txt Lang="da-DK" Txt="Ved den mundtlige eksamen er ingen hjælpemidler tilladt udover egne noter." />
+            <Aid_Txt Lang="en-GB" Txt="At the oral exam, no aids are allowed." />
+            <Aid_Txt Lang="da-DK" Txt="Ved den mundtlige eksamen er ingen hjælpemidler tilladt." />
           </Aid>
           <Date_Of_Exam SortID="1" Show="true">
             <Schedule ScheduleKey="F2A" />
@@ -56,11 +56,12 @@
           </Place>
         </Sign_Up>
         <Txt Lang="da-DK">
-          <Contents>Dette kursus vil introducere fundamentale biologiske og bioteknologiske principper, der kan relateres til en bred gruppe af discipliner. Kurset vil introducere det kemiske grundlag for liv og dets relation til biokemi og enzymer. DNA, det universelle informationsbærende molekyle for liv, bliver introduceret, samt hvorledes biologi kan konvertere sekvensinformation til kemisk funktionalitet igennem processerne replikation, transkription og translation. 
-Kurset består af forelæsninger, diskussioner, opgaver samt gruppearbejde alle struktureret i tre blokke: 
-- Blok I (uge 1-6) vil introducere de fundamentale principper og anvendelser af molekylærbiologi. Fænomenet evolution og nogle grundlæggende forestillinger om økologi vil blive diskuteret. Endelig vil den vigtige rolle, som store datasæt spiller i moderne biologi blive introduceret. Forelæsninger af blok 1 vil blive streamet og optaget, og øvelserne vil have online TA-support.  
-- I blok II (uge 7-10) vil deltagerne kunne vælge mellem forskellige spor, der har forskelligt fokus. Hvert spor vil blive organiseret af mindst 2 forskellige afdelinger. De brede fokusområder for sporene, der er tilgængelige for kursus 27020 (ikke online), er biosensing (spor BED), biomimetik og biomaterialer (spor MIM), bioengineering til den grønne omstilling (spor BFG) og simuleringer og kontrol af biologiske systemer (spor SIM). Mindst et af disse 4 spor vil blive gjort tilgængeligt for online kursus 27021.
-- Blok III vil bestå af et gruppeprojekt, der inkorporerer temaer fra Blok 1 og 2. Projektet vil blive gennemført i interdisciplinære grupper af 6 studerende og evalueres ved en posterpræsentationssession på kursets sidste dag (kl. 12-18).</Contents>
+          <Contents>Dette kursus introducerer grundlæggende principper inden for biologi og bioteknologi, der relaterer sig til en bred vifte af discipliner. Kurset introducerer det kemiske grundlag for liv og dets relation til biokemi og enzymer. DNA introduceres som livets universelle informationsbærende molekyle, og de studerende introduceres til, hvordan biologi omdanner sekvensinformation gennem processerne replikation, transkription og translation til kemisk funktionalitet.
+
+Kursusindholdet vil bestå af forelæsninger, diskussioner, øvelser og gruppearbejde. Indholdet vil være struktureret i tre blokke:
+- Blok I introducerer de grundlæggende principper og anvendelser inden for molekylærbiologi, evolutionsfænomenet, nogle grundlæggende begreber om økologi og den vigtige rolle, som store datasæt spiller i moderne biologi (uge 1-6). Undervejs vil der blive draget mange paralleller til moderne ingeniørvidenskab, såsom brugen af ​​DNA til datalagring, energieffektiviteten ved biologisk databehandling, proteiner som bæredygtige biomaterialer, DNA-origami som platform for nanoskala-konstruktion nedefra og op (bottom-up) osv.
+- I blok II (uge 7-10) vil deltagerne kunne vælge mellem fire spor, der har forskelligt fokus og er organiseret af forskellige institutter. De brede fokusområder for de fire spor er biosensing (spor BED), biomimetik og biomaterialer (spor MIM), miljømæssig bioengineering (spor ENV) neurorobotik (spor NEURO).
+- Blok III vil bestå af et gruppeprojekt, der inddrager temaer fra blok 1 og 2. Projektet udføres i tværfaglige grupper på 6 studerende og evalueres ved en posterpræsentation på et tidspunkt, der er aftalt med underviserne, tæt på slutningen af ​​semesteret.</Contents>
           <Teaching_And_Learning_Methods>Forelæsninger, øvelser, gruppearbejde og projektarbejde</Teaching_And_Learning_Methods>
           <Course_Literature>Kursuskompendium og anden relevant litteratur (f.eks. forskningsartikler) vil blive gjort tilgængelig.</Course_Literature>
           <Course_Objectives>De senere års teknologiske gennembrud har lagt fundamentet for en æra, hvor biologiske systemer kan anvendes til at løse en lang række samfundsrelaterede udfordringer, og bidrage til bæredygtige løsninger inden for sundhed-, fødevare-, miljø- og energisektorerne. Dette kursus har til formål at give alle bachelorstuderende en introduktion til de biologiske principper og de vigtigste grundlæggende teknologier, som skaber grundlaget for tværgående, biologiske applikationer indenfor de ingeniørvidenskabelige områder.</Course_Objectives>
@@ -70,9 +71,9 @@ Online eksamen er ikke mulig!</DTU_Remark>
         <Txt Lang="en-GB">
           <Contents>This course will introduce fundamental principles of biology and biotechnology that relate to a wide variety of disciplines. The course will introduce the chemical basis for life and its relation to biochemistry and enzymes. DNA is introduced as the universal information-carrying molecule of life, and the students' are introduced to how biology converts sequence information through the processes of replication, transcription and translation into chemical functionality. 
 Course content will consist of lectures, discussions, exercises and group work. Content will be structured in three blocks: 
-- Block I will introduce the fundamental principles and applications of molecular biology, the phenomenon of evolution, some basic notions of ecology and the important role that large data sets play in modern biology (weeks 1-6). Lectures of Block 1 will be streamed and recorded and exercises will have online TA-support.  
-- In block II (weeks 7-10), participants will be able to choose between different tracks, that have different focus. Each track will be co-organised by at least 2 different departments. The broad focus areas of the tracks available for the in-person course 27020 are biosensing (track BED), biomimetics and biomaterials (track MIM), bioengineering for the green transition (track BFG), and simulations and control of biological systems (track SIM). At least one of these 4 tracks will be made available for this course (27021).
-- Block III will consist of a group project incorporating themes from Blocks 1 and 2. The project will be carried out in interdisciplinary groups of 6 students and evaluated at a poster presentation session on the last day of the course (12-18h).</Contents>
+- Block I will introduce the fundamental principles and applications of molecular biology, the phenomenon of evolution, some basic notions of ecology and the important role that large data sets play in modern biology (weeks 1-6). Along the way, many connections to modern engineering will be drawn, such as the use of DNA for data storage, the energy efficiency of biological computing, proteins as sustainable biomaterials, DNA origami as a platform for nanoscale bottom up engineering etc.
+- In block II (weeks 7-10), participants will be able to choose between four tracks, that have different focus and that are organized by different departments. The broad focus areas of the four tracks are biosensing (track BED), biomimetics and biomaterials (track MIM), environmental bioengineering (track ENV), and neurorobotics (track NEURO).
+- Block III will consist of a group project incorporating themes from Blocks 1 and 2. The project will be carried out in interdisciplinary groups of 6 students and evaluated at a poster presentation session at a time agreed with the teachers, close to the end of the semester.</Contents>
           <Teaching_And_Learning_Methods>Lectures, exercises, group work, and project work</Teaching_And_Learning_Methods>
           <Course_Literature>Course compendium and other relevant literature (e.g. research articles) will be made accessible.</Course_Literature>
           <Course_Objectives>The recent technological advances have created the foundation for engineering biological systems in order to address a wide variety of societal challenges and provide sustainable solutions for the health, food, environment and energy sectors. This course is intended to provide all BSc students with an introduction to biological principles and an understanding of the key fundamental technologies underlying cross-disciplinary applications of biology across engineering areas.</Course_Objectives>
@@ -101,8 +102,8 @@ Note: Online exam not possible!</DTU_Remark>
           <Txt Lang="en-GB" Txt="Describe evolution on the basis of the central dogma and knowledge on cellular reproduction" />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Forklare hovedprincipperne for økologi og biologiske samfund med særlig vægt på bakteriesamfund. " />
-          <Txt Lang="en-GB" Txt="Explain the main principles of ecology and biological communities with specific emphasis on bacterial communities." />
+          <Txt Lang="da-DK" Txt="Forklare hovedprincipperne for økologi og biologiske samfund med særligt fokus på bakteriesamfund og deres betydning i en ingeniørmæssig sammenhæng. " />
+          <Txt Lang="en-GB" Txt="Explain the main principles of ecology and biological communities with specific emphasis on bacterial communities and their impact in an engineering context." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
           <Txt Lang="da-DK" Txt="Beskrive den specifikke rolle for data og datavidenskab inden for biologi og bioteknologi. " />
@@ -136,7 +137,7 @@ Note: Online exam not possible!</DTU_Remark>
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="20" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:22:20.097" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="08:23:13.213" />
         </Record_Info>
       </Course>
     </CourseXml>

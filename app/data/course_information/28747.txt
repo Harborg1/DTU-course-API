@@ -2,12 +2,11 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="28747" Volume="2026/2027" University="dtu" LastUpdated="2024-10-01+02:00">
-        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
-        <Study_Board Study_BoardKey="28" />
+      <Course CourseCode="28747" Volume="2026/2027" University="dtu" LastUpdated="2026-11-26+01:00">
         <Point PointType="ECTS">10</Point>
-        <Title Lang="da-DK" Title="Projekt om anvendt procesdesign og intensification" />
-        <Title Lang="en-GB" Title="Applied Process Design and Intensification" />
+        <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
+        <Title Lang="da-DK" Title="Computational Fluid Dynamics i kemiske og biokemiske anvendelser" />
+        <Title Lang="en-GB" Title="Applied Computational Fluid Dynamics for Chemical and Biochemical Engineering" />
         <Description_Language Lang="da-DK" />
         <Description_Language Lang="en-GB" />
         <Teaching_Language LangCode="en-GB" />
@@ -17,17 +16,25 @@
         <Location Key="campus_kalundborg" />
         <Class_Schedule SortID="1">
           <Schedule_Txt Lang="da-DK" Txt="Se engelsk note" />
-          <Schedule_Txt Lang="en-GB" Txt="6 week intensive course in weeks 6 to 11, spring 2025.&#xD;&#xA;Will not be offered in academic year 2025/2026." />
+          <Schedule_Txt Lang="en-GB" Txt="6 week intensive course in weeks 6 to 11, spring 2027.&#xD;&#xA;Will not be offered in spring 2028" />
           <Schedule ScheduleKey="F" SortID="0" />
         </Class_Schedule>
         <Departments>
           <Main_Dep UID="28" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
-        <Course_Responsible PersonKey="68482" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
+        <Study_Board Study_BoardKey="28" />
+        <Course_Responsible PersonKey="5085" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Show="true">
           <Description>
-            <GivenName>Seyed Soheil</GivenName>
-            <FamilyName>Mansouri</FamilyName>
-            <Email>seso@kt.dtu.dk</Email>
+            <GivenName>Ulrich</GivenName>
+            <FamilyName>Krühne</FamilyName>
+            <Email>ulkr@kt.dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="29644" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+          <Description>
+            <GivenName>Hao</GivenName>
+            <FamilyName>Wu</FamilyName>
+            <Email>haw@kt.dtu.dk</Email>
           </Description>
         </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
@@ -38,8 +45,10 @@
             <Supp_Txt Lang="en-GB" Txt="Submission of final reports. Oral examination as project presentation." Show="true" />
           </Assessment>
           <Marking_Scale Marking_ScaleKey="GLOB_7Skala" />
+          <Aid AidKey="ALL_AID_with internet" AidSortID="1" />
           <Date_Of_Exam SortID="1" Show="true">
-            <Schedule ScheduleKey="3-uger" />
+            <Date_of_Exam_Txt Lang="en-GB" Txt="Friday of the 6th week of the course" />
+            <Date_of_Exam_Txt Lang="da-DK" Txt="Se engelsk note" />
           </Date_Of_Exam>
         </Examination>
         <Sign_Up>
@@ -55,54 +64,80 @@
           <DTU_Remark>Se engelsk note</DTU_Remark>
         </Txt>
         <Txt Lang="en-GB">
-          <Contents>The course will include visit to an industrial site with thorough introduction to process design and hot spot identification, lessons with lectures and exercises related to process design, process intensification and sustainable process development, literature survey of process intensification principles with examples from implemented technologies across biomanufacturing, identifying an existing industrial process hot-spot and addressing the hot spot through improvement by process intensification.</Contents>
-          <Teaching_And_Learning_Methods>Project group work related to Process design and intensification. 
-Some short lectures may be delivered based on the students background and needs to execute on the group project work.
+          <Contents>The course introduces computational approaches for the analysis, design and intensification of chemical and biochemical processes.
+The first part of the course establishes the modelling foundation, including governing equations for momentum, heat and mass transfer, numerical solution methods, computational domains, meshing, boundary conditions, turbulence modelling and model validation.
+CFD is subsequently applied to chemical and biochemical engineering problems including mixing, heat transfer, mass transfer, adsorption and desorption, multiphase flow and chemical or biochemical reactions. Both steady-state and transient simulations are considered.
+The second part of the course focuses on the use of mathematical and computational models for design and intensification. Students learn methods for identifying process bottlenecks and hotspots and for translating detailed understanding of local transport phenomena into improved process configurations and operating strategies.
+Examples may include mixing-limited reactors and bioreactors, heat and mass-transfer equipment, rotating equipment, fluidized bed flow and porous systems and other unit operations relevant to chemical and biomanufacturing processes.
+At least two projects integrate the topics of the course. Students analyse a system or system concept, identify relevant limitations, develop a computational model, propose process improvements or intensification strategies, and compare alternative designs. The proposed solutions are evaluated with respect to engineering performance, sustainability and, where appropriate, economic considerations.
+Through the project, students experience the complete workflow from formulation of an engineering problem and development of a computational model to interpretation of results and development and communication of an improved process design.</Contents>
+          <Teaching_And_Learning_Methods>Project group work related to Computational Fluid Dynamics applied to chemical and biochemical engineering problems. 
+The first three weeks of the course are introduction to CFD by two weeks lectures and one week individual projects. The last three weeks will be occupied by project with 2-3 tailorsuited engineering problems where the students work in small groups. 
 6 week intensive course.</Teaching_And_Learning_Methods>
-          <Course_Literature>Lecture notes and additional book chapter/journal publications</Course_Literature>
-          <Course_Objectives>To run a group project related to process design and intensification in the biomanufacturing industry. The project will include literature survey, basic and more advanced mathematical models.</Course_Objectives>
-          <DTU_Remark>Project course related to industrially applied process design and intensificationmethods for the Biomanufacturing study line taught in Kalundborg. Offered spring semester in odd years, i.e. 2025, 2027, etc.</DTU_Remark>
+          <Course_Literature>Power point presentations, scientific articles, recorded videos from the hand on live teaching with software, notes, software documentation and exercises.</Course_Literature>
+          <Course_Objectives>The aim of the course is to provide students with advanced theoretical and practical skills in computational modelling for chemical and biochemical engineering applications.
+Students will learn how detailed computational models can be used to understand transport phenomena and reaction systems, identify process limitations and hotspots, or develop improved and intensified designs.
+The students will gain hands-on experience with modern CFD software and apply the methods to chemical and biochemical engineering problems involving fluid flow, mixing, heat and mass transfer, multiphase systems and chemical or biochemical reactions. The modelling activities are integrated into projects in which students analyse existing process or process concepts, identify opportunities for improvement and develop and evaluate alternative designs.
+Particular emphasis is placed on connecting fundamental transport phenomena and computational modelling with practical engineering design and sustainable process development.</Course_Objectives>
+          <DTU_Remark>Couse related to computational fluid dynamics for the Biomanufacturing study line taught in Kalundborg. Offered spring semester in odd years, i.e. 2027, 2029 etc.</DTU_Remark>
         </Txt>
         <Qualified_Prerequisites>
           <Qualified_Prerequisites_Txt Lang="da-DK" Txt="Se engelsk note" />
-          <Qualified_Prerequisites_Txt Lang="en-GB" Txt="Knowledge of process design and mathematical modeling is beneficial" />
-          <DTU_CoursesTxt Lang="da-DK" Txt="28750" />
+          <Qualified_Prerequisites_Txt Lang="en-GB" Txt="Knowledge of transport phenomena, fluid mechanics, chemical or biochemical reaction engineering, basic process design and mathematical modelling is recommended.&#xD;&#xA;Previous experience with numerical methods or computational modelling is beneficial but not required." />
+          <DTU_CoursesTxt Lang="da-DK" Txt="28730" />
         </Qualified_Prerequisites>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Introduction process intensification principles" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Formulate appropriate numerical models for fluid flow, heat and mass transfer and reaction engineering problems." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Examples of intensified processes in biomanufacturing" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Construct computational domains and generate structured and unstructured numerical meshes." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Executing on identifying process hot spots" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Define appropriate physical models, material properties, initial conditions and boundary conditions for CFD simulations." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Implementing intensification concepts to achieve more sustainable process design" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Assess the influence of numerical methods, mesh quality and modelling assumptions on simulation results." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Validation and comparison of designs from an economic and environmental point of view" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Perform steady-state and transient CFD simulations of relevant chemical and biochemical engineering processes." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Critical assessment of societal and symbiotic implications of the design decisions" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Analyse systems involving laminar and turbulent flow, mixing, heat and mass transfer, multiphase flow and chemical or biochemical reactions." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Perform a project in a group of students" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Post-process, visualise and critically interpret computational results." />
         </DTU_ObjectiveKeyword>
         <DTU_ObjectiveKeyword SortID="1">
-          <Txt Lang="da-DK" Txt="Se engelsk beskrivelse" />
-          <Txt Lang="en-GB" Txt="Disseminate project results in a technical report" />
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Use computational models to identify opportunities for process improvement and intensification." />
+        </DTU_ObjectiveKeyword>
+        <DTU_ObjectiveKeyword SortID="1">
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Develop and compare alternative designs based on modelling and engineering analysis." />
+        </DTU_ObjectiveKeyword>
+        <DTU_ObjectiveKeyword SortID="1">
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Evaluate proposed process improvements with respect to technical performance, sustainability and economic considerations." />
+        </DTU_ObjectiveKeyword>
+        <DTU_ObjectiveKeyword SortID="1">
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Critically assess the limitations and validity of computational models and proposed process designs." />
+        </DTU_ObjectiveKeyword>
+        <DTU_ObjectiveKeyword SortID="1">
+          <Txt Lang="da-DK" Txt="Se engelsk note" />
+          <Txt Lang="en-GB" Txt="Plan and conduct computational process designs projects individually and in groups." />
         </DTU_ObjectiveKeyword>
         <DTU>
           <GroenDyst ParticipationKey="dtu_groendyst_no" />
         </DTU>
+        <No_Credit_Points_With CourseCode="28831" />
         <HoursDistribuition>
           <HourDistribuition HourDistribuitionKey="LessThan40" Hours="60" />
           <HourDistribuition HourDistribuitionKey="Teaching" Hours="60" />
@@ -113,7 +148,7 @@ Some short lectures may be delivered based on the students background and needs 
           <TeacherTypeDistribuition TeacherTypeDistribuitionKey="TeacherAssistant" Percentage="20" />
         </TeacherTypesDistribuition>
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:23:23.423" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-12-04" Time="06:58:55.6" />
         </Record_Info>
       </Course>
     </CourseXml>

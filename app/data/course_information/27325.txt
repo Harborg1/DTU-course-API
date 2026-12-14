@@ -2,7 +2,7 @@
 <root xmlns="">
   <CoursePublished>
     <CourseXml>
-      <Course CourseCode="27325" University="dtu" LastUpdated="2026-05-01+02:00" Volume="2026/2027">
+      <Course CourseCode="27325" University="dtu" LastUpdated="2026-11-10+01:00" Volume="2026/2027">
         <Point PointType="ECTS">5</Point>
         <CBS_Programme_Level CBS_Programme_LevellKey="DTU_MSC" />
         <Title Lang="da-DK" Title="Avanceret proteinstruktur engineering og analyse" />
@@ -22,11 +22,18 @@
           <Main_Dep UID="27" University="DTU" Resources="100" KVL_Resources="100" />
         </Departments>
         <Study_Board Study_BoardKey="27" />
-        <Course_Responsible PersonKey="136271" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Show="true">
+        <Course_Responsible PersonKey="136271" FUniversity="DTU" SortID="0" DepartmentKey="" Primary="true" Contact="true" Show="true">
           <Description>
             <GivenName>Jens Preben</GivenName>
             <FamilyName>Morth</FamilyName>
             <Email>premo@dtu.dk</Email>
+          </Description>
+        </Course_Responsible>
+        <Course_Responsible PersonKey="170932" FUniversity="DTU" SortID="1" DepartmentKey="" Show="true">
+          <Description>
+            <GivenName>Tobias</GivenName>
+            <FamilyName>Tandrup</FamilyName>
+            <Email>tobtan@dtu.dk</Email>
           </Description>
         </Course_Responsible>
         <Examination ExaminationSortID="0" Show="true">
@@ -141,7 +148,7 @@ The course will provide an introduction to basic structural chemical concepts as
         </TeacherTypesDistribuition>
         <Restrictions Max="" Min="10" />
         <Record_Info>
-          <Action Action="Accepted" PersonKey="41322" PersonUniversity="dtu" Date="2026-05-04" Time="08:22:32.92" />
+          <Action Action="Accepted" PersonKey="103493" PersonUniversity="dtu" Date="2026-11-25" Time="08:34:31.95" />
         </Record_Info>
       </Course>
     </CourseXml>
